@@ -307,7 +307,14 @@ def evaluate_policy_router():
             selected_policy_ids,
             top_k=5
         )
+        print("\nRetrieved Documents:")         
 
+        for i in range(len(retrieved_chunks["ids"][0])):
+
+            print(f"\nResult {i + 1}")
+            print(f"Chunk ID: {retrieved_chunks['ids'][0][i]}")
+            print(f"Content: {retrieved_chunks['documents'][0][i]}")
+            print(f"Cosine Distance: {retrieved_chunks['distances'][0][i]}")
         selected_ids = [
             policy["document_id"]
             for policy in selected_policies

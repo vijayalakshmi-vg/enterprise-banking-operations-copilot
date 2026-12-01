@@ -58,7 +58,7 @@ def retrieve_documents(question,selected_policy_ids, top_k=5):
         print("Content:", results["documents"][0][i])
         print("Metadata:", results["metadatas"][0][i])
         print("Cosine Distance:", results["distances"][0][i])
-
+    return results
 
 
 if __name__ == "__main__":

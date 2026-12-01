@@ -6,18 +6,17 @@ import chromadb
 # Project paths
 ROOT = Path(__file__).resolve().parent.parent
 
-INPUT_FILE = ROOT / "output" / "embedded_chunks.json"
+INPUT_FILE = ROOT / "output" / "embedded_chunks_v4.json"
 DB_PATH = ROOT / "output" / "chroma_db"
 
-# Initialize persistent ChromaDB
 client = chromadb.PersistentClient(path=str(DB_PATH))
-
-# Create or access collection
 collection = client.get_or_create_collection(
-    name="banking_policies",
+    name="banking_policies_v4",
     metadata={"hnsw:space": "cosine"}
 )
 
+# Initialize persistent ChromaDB
+client = chromadb.PersistentClient(path=str(DB_PATH))
 
 def store_embeddings():
 
@@ -39,13 +38,16 @@ def store_embeddings():
             key: value
             for key, value in chunk.items()
             if key not in ("chunk_id", "content", "embedding")
-            and isinstance(value, (str, int, float, bool))
+            and isinstance(value, (str, int, float, bool, list))
             and value is not None
+            and (not isinstance(value, list) or len(value) > 0)
         }
 
         metadatas.append(metadata)
 
-    # Insert or update records
+    if metadatas:
+        print("\nDocument ID:", metadatas[0].get("document_id"))
+
     collection.upsert(
         ids=ids,
         documents=documents,

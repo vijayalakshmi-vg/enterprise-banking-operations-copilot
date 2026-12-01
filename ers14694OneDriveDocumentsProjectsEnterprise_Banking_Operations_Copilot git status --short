@@ -1,0 +1,14 @@
+ agent/agent.py                                     |   5 [32m+[m[31m-[m
+ distilbert_baseline.py                             |  23 [32m+++[m[31m-[m
+ .../chunking/chunk_documents_v4.py                 |   6 [32m+[m[31m-[m
+ .../embeddings/generate_embeddings.py              |   4 [32m+[m[31m-[m
+ document_engineering/retrieval/generate_answer.py  |  30 [32m+++++[m[31m-[m
+ document_engineering/retrieval/policy_router.py    |   7 [32m++[m
+ .../retrieval/retrieve_documents.py                |   2 [32m+[m[31m-[m
+ document_engineering/vector_db/store_embeddings.py |  16 [32m+[m[31m--[m
+ error_analysis.py                                  |   8 [32m+[m[31m-[m
+ evaluation.py                                      | 116 [32m+++++++++++++++[m[31m------[m
+ mainfast.py                                        |  69 [32m++++++++++[m[31m--[m
+ mcp_server.py                                      |   2 [32m+[m[31m-[m
+ notes.md                                           |   7 [32m+[m[31m-[m
+ 13 files changed, 233 insertions(+), 62 deletions(-)

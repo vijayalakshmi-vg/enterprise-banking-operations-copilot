@@ -7,8 +7,8 @@ from dotenv import load_dotenv
 # Project paths
 ROOT = Path(__file__).resolve().parent.parent
 
-INPUT_FILE = ROOT / "output" / "chunks_v2.json"
-OUTPUT_FILE = ROOT / "output" / "embedded_chunks.json"
+INPUT_FILE = ROOT / "output" / "chunks_v4.json"
+OUTPUT_FILE = ROOT / "output" / "embedded_chunks_v4.json"
 
 # Load Gemini API key from .env
 load_dotenv()

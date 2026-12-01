@@ -1,7 +1,7 @@
 
 from google.adk.agents import Agent
 from predict_intent import predict_intent
-from agent.operational_tools import get_transaction_details
+
 from google.adk.tools.mcp_tool.mcp_toolset import (
     MCPToolset,
     StdioConnectionParams
@@ -85,7 +85,8 @@ root_agent = Agent(
         appropriate authorized operational tool if available.
         6. Never invent banking procedures.
         7. Never request a customer's complete PIN or password.
-        8.For transaction lookup requests, invoke get_transaction_details.
+        8.For transaction lookup requests, invoke the
+        lookup_transaction MCP tool.
         Clearly disclose that transaction data comes from a public sample dataset
         and transaction statuses are synthetic demo data.
         Never present these as live bank records.

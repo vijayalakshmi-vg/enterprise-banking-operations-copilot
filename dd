@@ -1,0 +1,142 @@
+[1mdiff --git a/documents/banking_faq.txt b/documents/banking_faq.txt[m
+[1mindex 29384af..c58106f 100644[m
+[1m--- a/documents/banking_faq.txt[m
+[1m+++ b/documents/banking_faq.txt[m
+[36m@@ -1,6 +1,6 @@[m
+[31m-FAQ 1: Pending Cash Withdrawal[m
+[32m+[m[32mFAQ 1: Failed or Pending ATM Cash Withdrawal[m
+ [m
+[31m-If an ATM cash withdrawal is pending, allow up to three business days for processing. If the amount has not been credited or reversed after this period, contact the bank's support team with the transaction date and reference number.[m
+[32m+[m[32mIf an ATM does not dispense cash but your account is charged, or your cash withdrawal remains pending, the transaction may need time to process or reverse. Allow up to three business days for processing. If the amount has not been credited or reversed after this period, contact the bank's support team with the transaction date and reference number.[m
+ [m
+ FAQ 2: Card Declined[m
+ [m
+[36m@@ -14,6 +14,6 @@[m [mFAQ 4: International Transaction Fees[m
+ [m
+ International card transactions may incur foreign transaction fees or currency conversion charges depending on the bank's terms and the card product. Check the applicable fee schedule for the specific card.[m
+ [m
+[31m-FAQ 5: Unrecognized Cash Withdrawal[m
+[32m+[m[32mFAQ 5: Unrecognized or Unauthorized Cash Withdrawal[m
+ [m
+[31m-If a cash withdrawal appears on your statement but you do not recognize it, report it to the bank immediately. Provide the transaction date, amount, and reference number, and follow the bank's official dispute process.[m
+\ No newline at end of file[m
+[32m+[m[32mIf your bank statement shows a cash withdrawal that you did not make or do not recognize, treat it as a potentially unauthorized transaction. This is different from an ATM withdrawal where cash was not dispensed or a transaction is still pending. Report the unrecognized withdrawal to the bank immediately. Provide the transaction date, amount, and reference number, and follow the bank's official dispute process.[m
+\ No newline at end of file[m
+[1mdiff --git a/eval_retrieval.py b/eval_retrieval.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..971a36f[m
+[1m--- /dev/null[m
+[1m+++ b/eval_retrieval.py[m
+[36m@@ -0,0 +1,112 @@[m
+[32m+[m
+[32m+[m[32mimport chromadb[m
+[32m+[m[32mfrom sentence_transformers import SentenceTransformer[m
+[32m+[m
+[32m+[m[32m# Load the same embedding model used by our RAG pipeline[m
+[32m+[m[32mmodel = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")[m
+[32m+[m
+[32m+[m[32m# Load the persisted FAQ collection[m
+[32m+[m[32mclient = chromadb.PersistentClient(path="chroma_db")[m
+[32m+[m[32mcollection = client.get_collection("banking_faq_chunks")[m
+[32m+[m
+[32m+[m[32m# Each case: (customer question, expected FAQ)[m
+[32m+[m[32m# None means the knowledge base does not cover the question.[m
+[32m+[m[32mCASES = [[m
+[32m+[m[32m    # FAQ 1: Pending ATM withdrawal[m
+[32m+[m[32m    ("My ATM withdrawal is still pending", "FAQ 1"),[m
+[32m+[m[32m    ("The cash never came out but my account was charged", "FAQ 1"),[m
+[32m+[m[32m    ("When will I get my money back for a failed ATM withdrawal?", "FAQ 1"),[m
+[32m+[m
+[32m+[m[32m    # FAQ 2: Card declined[m
+[32m+[m[32m    ("Why was my card declined?", "FAQ 2"),[m
+[32m+[m[32m    ("My debit card payment keeps getting rejected", "FAQ 2"),[m
+[32m+[m[32m    ("Why can't I use my card to pay?", "FAQ 2"),[m
+[32m+[m
+[32m+[m[32m    # FAQ 3: Lost or stolen card[m
+[32m+[m[32m    ("I lost my card", "FAQ 3"),[m
+[32m+[m[32m    ("Someone stole my bank card", "FAQ 3"),[m
+[32m+[m[32m    ("How can I report a missing card?", "FAQ 3"),[m
+[32m+[m
+[32m+[m[32m    # FAQ 4: International transaction fees[m
+[32m+[m[32m    ("Do I pay fees when I use my card abroad?", "FAQ 4"),[m
+[32m+[m[32m    ("What extra charges apply to overseas purchases?", "FAQ 4"),[m
+[32m+[m[32m    ("Will I be charged for using my card internationally?", "FAQ 4"),[m
+[32m+[m
+[32m+[m[32m    # FAQ 5: Unrecognized cash withdrawal[m
+[32m+[m[32m    ("There is a cash withdrawal on my statement I don't recognize", "FAQ 5"),[m
+[32m+[m[32m    ("Someone may have withdrawn money from my account", "FAQ 5"),[m
+[32m+[m[32m    ("I see a suspicious ATM transaction", "FAQ 5"),[m
+[32m+[m
+[32m+[m[32m    # Out-of-scope questions[m
+[32m+[m[32m    ("How do I open a savings account?", None),[m
+[32m+[m[32m    ("What is my daily ATM withdrawal limit?", None),[m
+[32m+[m[32m    ("How can I apply for a home loan?", None),[m
+[32m+[m[32m    ("What is the current interest rate on savings?", None),[m
+[32m+[m[32m    ("How do I change my account address?", None),[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32m# 4. Initialize counters and distance lists[m
+[32m+[m[32mn_in = 0[m
+[32m+[m[32min_top1 = 0[m
+[32m+[m[32min_top3 = 0[m
+[32m+[m[32min_distances = [][m
+[32m+[m[32mout_distances = [][m
+[32m+[m
+[32m+[m[32m# 5. Evaluate each question[m
+[32m+[m[32mfor query, expected in CASES:[m
+[32m+[m[32m    # Convert the question into a 384-dimensional embedding[m
+[32m+[m[32m    query_embedding = model.encode([query]).tolist()[m
+[32m+[m
+[32m+[m[32m    # Retrieve the three closest FAQ chunks[m
+[32m+[m[32m    results = collection.query([m
+[32m+[m[32m        query_embeddings=query_embedding,[m
+[32m+[m[32m        n_results=3[m
+[32m+[m[32m    )[m
+[32m+[m
+[32m+[m[32m    # Extract retrieved FAQ texts and their distances[m
+[32m+[m[32m    documents = results["documents"][0][m
+[32m+[m[32m    distances = results["distances"][0][m
+[32m+[m
+[32m+[m[32m    # Extract FAQ IDs, such as "FAQ 3", from each document[m
+[32m+[m[32m    retrieved_faqs = [doc.split(":")[0] for doc in documents][m
+[32m+[m
+[32m+[m[32m    # Handle questions not covered by our knowledge base[m
+[32m+[m[32m    if expected is None:[m
+[32m+[m[32m        out_distances.append(distances[0])[m
+[32m+[m[32m        print(f"OUT   {distances[0]:.3f}  {query}")[m
+[32m+[m[32m        continue[m
+[32m+[m
+[32m+[m[32m    # Count an in-scope question and record its top distance[m
+[32m+[m[32m    n_in += 1[m
+[32m+[m[32m    in_distances.append(distances[0])[m
+[32m+[m
+[32m+[m[32m    # Check whether the expected FAQ ranks first[m
+[32m+[m[32m    top1_correct = retrieved_faqs[0] == expected[m
+[32m+[m[32m    in_top1 += top1_correct[m
+[32m+[m
+[32m+[m[32m    # Check whether the expected FAQ appears in the top three[m
+[32m+[m[32m    top3_correct = expected in retrieved_faqs[m
+[32m+[m[32m    in_top3 += top3_correct[m
+[32m+[m
+[32m+[m[32m    # Print the retrieval result[m
+[32m+[m[32m    status = "OK  " if top1_correct else "MISS"[m
+[32m+[m[32m    print([m
+[32m+[m[32m        f"{status}  {distances[0]:.3f}  {query}"[m
+[32m+[m[32m        f"  -> Top result: {retrieved_faqs[0]}"[m
+[32m+[m[32m    )[m
+[32m+[m
+[32m+[m[32m# 6. Display evaluation metrics[m
+[32m+[m[32mprint("\n--- Evaluation Summary ---")[m
+[32m+[m[32mprint(f"In-scope questions: {n_in}")[m
+[32m+[m[32mprint(f"Top-1 accuracy: {in_top1}/{n_in} = {in_top1 / n_in:.1%}")[m
+[32m+[m[32mprint(f"Top-3 recall:   {in_top3}/{n_in} = {in_top3 / n_in:.1%}")[m
+[32m+[m
+[32m+[m[32m# 7. Compare the top-result distance ranges[m
+[32m+[m[32mprint([m
+[32m+[m[32m    f"In-scope top distance: "[m
+[32m+[m[32m    f"{min(in_distances):.3f} - {max(in_distances):.3f}"[m
+[32m+[m[32m)[m
+[32m+[m[32mprint([m
+[32m+[m[32m    f"Out-of-scope top distance: "[m
+[32m+[m[32m    f"{min(out_distances):.3f} - {max(out_distances):.3f}"[m
+[32m+[m[32m)[m

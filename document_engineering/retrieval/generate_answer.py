@@ -5,6 +5,10 @@ from pathlib import Path
 import chromadb
 from dotenv import load_dotenv
 from google import genai
+from document_engineering.retrieval.policy_router import (
+    route_question,
+    select_relevant_policies
+)
 
 # Load environment variables
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -17,11 +21,11 @@ DB_PATH = PROJECT_ROOT / "document_engineering" / "output" / "chroma_db"
 
 chroma_client = chromadb.PersistentClient(path=str(DB_PATH))
 collection = chroma_client.get_collection(
-    name="banking_policies"
+    name="banking_policies_v4"
 )
 
 
-def generate_answer(question, top_k=3):
+def generate_answer(question, selected_policy_ids, top_k=5):
 
     # Generate query embedding
     embedding_response = client.models.embed_content(
@@ -35,6 +39,7 @@ def generate_answer(question, top_k=3):
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=top_k,
+        where={"document_id": {"$in": selected_policy_ids}},
         include=["documents", "metadatas", "distances"]
     )
 
@@ -75,10 +80,25 @@ Answer:
 
     print("\nGenerated Answer:")
     print(response.text)
-
+    return response.text
 
 if __name__ == "__main__":
 
-    question = "How can I block my debit card if it is stolen?"
+    question = "What is the exact list of identity documents accepted by the bank?"
 
-    generate_answer(question)
+    # Step 1: Route question to relevant policies
+    routing_results = route_question(question)
+
+    # Step 2: Select relevant policies
+    selected_policies = select_relevant_policies(routing_results)
+
+    # Step 3: Extract policy IDs
+    selected_policy_ids = [
+        policy["document_id"]
+        for policy in selected_policies
+    ]
+
+    print("\nSelected Policy IDs:", selected_policy_ids)
+
+    # Step 4: Generate answer using filtered retrieval
+    generate_answer(question, selected_policy_ids)

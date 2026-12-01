@@ -1,8 +1,6 @@
 from sklearn.metrics import classification_report
 import pandas as pd
 
-MODEL_PATH = "./models/distilbert_banking77"
-
 
 def analyze_errors(
     all_labels,
@@ -42,3 +40,7 @@ def analyze_errors(
             ["precision", "recall", "f1-score", "support"]
         ].head(10)
     )
+    weakest_classes = weak_classes.head(5).index.tolist()
+
+    print("\nWeakest classes selected for error analysis:")
+    print(weakest_classes)

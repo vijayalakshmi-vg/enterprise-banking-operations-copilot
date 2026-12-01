@@ -29,7 +29,11 @@ def split_sentences(text):
 
 def extract_rule_ids(text):
     return sorted(set(
-        re.findall(r'Rule ID:\s*([A-Z0-9-]+)', text, re.IGNORECASE)
+        re.findall(
+            r'Rule\s*ID:\**\s*([A-Z0-9-]+)',
+            text,
+            re.IGNORECASE
+        )
     ))
 
 

@@ -249,3 +249,24 @@ print(
         target_names=label_encoder.classes_
     )
 )
+
+
+from pathlib import Path
+
+# Create a folder for the trained model
+save_dir = Path("models/banking77_distilbert")
+save_dir.mkdir(parents=True, exist_ok=True)
+
+# Save the fine-tuned model and tokenizer
+model.save_pretrained(save_dir)
+tokenizer.save_pretrained(save_dir)
+
+# Save the label encoder's class order
+import numpy as np
+
+np.save(
+    save_dir / "label_classes.npy",
+    label_encoder.classes_
+)
+
+print(f"Model, tokenizer, and labels saved to: {save_dir}")

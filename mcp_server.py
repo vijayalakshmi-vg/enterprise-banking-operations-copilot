@@ -11,7 +11,7 @@ mcp = FastMCP("Banking Transaction Server")
 def lookup_transaction(transaction_id: str) -> dict:
     """
     Retrieve transaction details using a transaction ID.
-
+    
     Returns transaction information from the public sample dataset.
     Transaction statuses are synthetic demo data.
     """

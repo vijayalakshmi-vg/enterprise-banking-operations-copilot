@@ -1,0 +1,20 @@
+﻿C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\agent\.adk\session.db
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\chroma_db_crashed_backup\chroma.sqlite3
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\chroma_test_db\chroma.sqlite3
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\documents\banking77_rag_faq_starter (1).csv
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\chunks.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\chunks_structure_baseline.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\chunks_v2.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\chunks_v3.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\chunks_v4.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\cleaned_records.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\embedded_chunks.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\embedded_chunks_v4.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\output\policy_embeddings.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\document_engineering\policies\policy_catalog.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\evaluation_results\intent_metrics.csv
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\evaluation_results\misclassified_examples.csv
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\evaluation_results\retrieval_evaluation.csv
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\models\distilbert_banking77\config.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\models\distilbert_banking77\tokenizer.json
+C:\Users\14694\OneDrive\Documents\Projects\Enterprise_Banking_Operations_Copilot\models\distilbert_banking77\tokenizer_config.json

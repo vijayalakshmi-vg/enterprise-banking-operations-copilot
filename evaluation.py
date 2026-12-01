@@ -1,49 +1,103 @@
-import torch
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import classification_report
+import pandas as pd
 
 
-def evaluate_model(model, test_loader, label_encoder):
+def analyze_errors(
+    all_labels,
+    all_predictions,
+    label_encoder,
+    test_df
+):
 
-    model.eval()
+    # =========================================================
+    # 1. Generate classification report
+    # =========================================================
 
-    all_predictions = []
-    all_labels = []
-
-    with torch.no_grad():
-
-        for batch in test_loader:
-
-            outputs = model(
-                input_ids=batch["input_ids"],
-                attention_mask=batch["attention_mask"]
-            )
-
-            predictions = torch.argmax(
-                outputs.logits,
-                dim=1
-            )
-
-            all_predictions.extend(
-                predictions.cpu().numpy()
-            )
-
-            all_labels.extend(
-                batch["labels"].cpu().numpy()
-            )
-
-    accuracy = accuracy_score(
+    report = classification_report(
         all_labels,
-        all_predictions
+        all_predictions,
+        target_names=label_encoder.classes_,
+        output_dict=True
     )
 
-    print("DistilBERT Accuracy:", accuracy)
+    # Convert report to DataFrame
+    report_df = pd.DataFrame(report).transpose()
+
+    # Remove overall metrics
+    class_report = report_df[
+        ~report_df.index.isin(
+            ["accuracy", "macro avg", "weighted avg"]
+        )
+    ]
+
+    # =========================================================
+    # 2. Find classes with lowest recall
+    # =========================================================
+
+    weak_classes = class_report.sort_values(
+        "recall",
+        ascending=True
+    )
+
+    print("\nClasses with lowest recall:\n")
 
     print(
-        classification_report(
-            all_labels,
-            all_predictions,
-            target_names=label_encoder.classes_
+        weak_classes[
+            ["precision", "recall", "f1-score", "support"]
+        ].head(10)
+    )
+
+    # =========================================================
+    # 3. Analyze ALL misclassifications
+    # =========================================================
+
+    confusion_data = []
+
+    for actual, predicted in zip(
+        all_labels,
+        all_predictions
+    ):
+
+        # Keep only incorrect predictions
+        if actual != predicted:
+
+            actual_class = label_encoder.inverse_transform(
+                [actual]
+            )[0]
+
+            predicted_class = label_encoder.inverse_transform(
+                [predicted]
+            )[0]
+
+            confusion_data.append(
+                {
+                    "actual": actual_class,
+                    "predicted": predicted_class
+                }
+            )
+
+    # Convert misclassifications to DataFrame
+    confusion_df = pd.DataFrame(confusion_data)
+
+    # Count how many times each actual → predicted
+    # confusion happened
+    confusion_counts = (
+        confusion_df
+        .groupby(
+            ["actual", "predicted"]
+        )
+        .size()
+        .reset_index(
+            name="count"
+        )
+        .sort_values(
+            "count",
+            ascending=False
         )
     )
 
-    return all_labels, all_predictions
+    print("\nMost common misclassifications:\n")
+
+    print(
+        confusion_counts.head(20)
+    )

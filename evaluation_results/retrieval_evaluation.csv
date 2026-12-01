@@ -1,0 +1,17 @@
+query,expected_intent,top1_intent,top1_correct,top3_intents,top3_correct
+Why hasn't my refund arrived?,Refund_not_showing_up,Refund_not_showing_up,True,"Refund_not_showing_up, request_refund, reverted_card_payment?",True
+"The merchant processed my refund, but I still don't see the money.",Refund_not_showing_up,Refund_not_showing_up,True,"Refund_not_showing_up, request_refund, reverted_card_payment?",True
+I don't recognize a card payment on my statement.,card_payment_not_recognised,card_payment_not_recognised,True,"card_payment_not_recognised, direct_debit_payment_not_recognised, extra_charge_on_statement",True
+"I sent money to another account, but the transfer is still pending.",pending_transfer,pending_transfer,True,"pending_transfer, transfer_not_received_by_recipient, failed_transfer",True
+My bank transfer failed. What should I do?,failed_transfer,failed_transfer,True,"failed_transfer, top_up_failed, transfer_not_received_by_recipient",True
+How do I activate my new card?,activate_my_card,activate_my_card,True,"activate_my_card, card_arrival, card_linking",True
+"My card has arrived, but I cannot use it.",card_not_working,card_not_working,True,"card_not_working, card_arrival, card_linking",True
+"The shop says my payment went through, but my bank shows it as pending.",pending_card_payment,pending_card_payment,True,"pending_card_payment, pending_cash_withdrawal, pending_top_up",True
+I was charged twice for the same purchase.,transaction_charged_twice,transaction_charged_twice,True,"transaction_charged_twice, extra_charge_on_statement, card_payment_fee_charged",True
+How can I find out why my bank transfer was rejected?,declined_transfer,declined_transfer,True,"declined_transfer, failed_transfer, transfer_not_received_by_recipient",True
+I need to freeze my card because I lost it.,lost_or_stolen_card,lost_or_stolen_card,True,"lost_or_stolen_card, card_swallowed, card_about_to_expire",True
+My contactless payment is not working.,contactless_not_working,contactless_not_working,True,"contactless_not_working, direct_debit_payment_not_recognised, card_not_working",True
+My transfer was rejected by the bank.,declined_transfer,declined_transfer,True,"declined_transfer, failed_transfer, pending_transfer",True
+My transfer failed and the money has not arrived back.,failed_transfer,failed_transfer,True,"failed_transfer, transfer_not_received_by_recipient, top_up_failed",True
+"My card works, but contactless payments keep failing.",contactless_not_working,contactless_not_working,True,"contactless_not_working, card_not_working, virtual_card_not_working",True
+I want to get my money back for a card purchase.,request_refund,request_refund,True,"request_refund, reverted_card_payment?, card_payment_not_recognised",True

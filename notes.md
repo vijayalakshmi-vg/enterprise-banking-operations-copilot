@@ -132,6 +132,8 @@ Evaluation / logging
 
 
 
+
+
 Notes:
 
 
@@ -150,8 +152,9 @@ Statistical = based on patterns and frequencies observed in the data.
 * In our ML context:
 * A statistical pattern = a relationship in the data that appears repeatedly.
 * Related means connected to or associated with something.
-
-
+* So the model gradually adjusts its Q/K weight matrices based on the training error.
+* After seeing many examples, those matrices become good at creating Query/Key representations that capture useful relationships between tokens.
+* 
 
 
 
