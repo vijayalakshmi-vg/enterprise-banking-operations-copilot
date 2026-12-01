@@ -16,3 +16,8 @@ chroma_test_db/
 
 # Temporary environment snapshots
 freeze_*.txt
+
+
+# Retrieval experiment outputs
+retrieval_test_output*.txt
+policy_router_gap_results*.txt

@@ -166,7 +166,7 @@ def route_question(question, top_k=3):
 
     return results
 
-def select_relevant_policies(results, threshold=0.70):
+def select_relevant_policies(results, threshold=0.70, gap=0.01):
 
     selected_policies = []
 
@@ -174,29 +174,35 @@ def select_relevant_policies(results, threshold=0.70):
     distances = results["distances"][0]
     descriptions = results["documents"][0]
 
+    candidates = []
+
     for policy_id, distance, description in zip(
         policy_ids, distances, descriptions
     ):
 
         similarity = 1 - distance
 
-        if similarity >= threshold:
-
-            selected_policies.append({
-                "document_id": policy_id,
-                "description": description,
-                "similarity": round(similarity, 4)
-            })
-
-    # Fallback: always retain the highest-ranked policy
-    # if no policy meets the threshold.
-    if not selected_policies and policy_ids:
-
-        selected_policies.append({
-            "document_id": policy_ids[0],
-            "description": descriptions[0],
-            "similarity": round(1 - distances[0], 4)
+        candidates.append({
+            "document_id": policy_id,
+            "description": description,
+            "similarity": round(similarity, 4)
         })
+
+    # Step 1: Select policies passing the threshold
+    selected_policies = [
+        policy for policy in candidates
+        if policy["similarity"] >= threshold
+    ]
+
+    # Step 2: If none pass, retain near-tied candidates
+    if not selected_policies and candidates:
+
+        best_similarity = candidates[0]["similarity"]
+
+        selected_policies = [
+            policy for policy in candidates
+            if best_similarity - policy["similarity"] <= gap
+        ]
 
     return selected_policies
 
@@ -205,71 +211,62 @@ def select_relevant_policies(results, threshold=0.70):
 # ==========================================
 
 test_cases = [
-
     {
-        "question": "How can a customer update their residential address?",
+        "question": "I moved recently. How can I make sure the bank has my new home address?",
         "expected_policy": "POL-CIM-001"
     },
-
     {
-        "question": "Why would a funds transfer fail and how can it be reversed?",
+        "question": "My account was debited, but the recipient says the money never arrived. What can I do?",
         "expected_policy": "POL-FTO-002"
     },
-
     {
-        "question": "How can I block and replace my stolen debit card?",
+        "question": "I can't find my debit card. How can I prevent someone from using it?",
         "expected_policy": "POL-CARD-003"
     },
-
     {
-        "question": "What should a customer do after detecting suspicious account activity?",
+        "question": "I noticed some activity in my account that I don't recognize. What should I do?",
         "expected_policy": "POL-SEC-004"
     },
-
     {
-        "question": "What identity documents and checks are required to open a bank account?",
+        "question": "I want to open a bank account. What should I prepare before visiting the bank?",
         "expected_policy": "POL-KYC-005"
     },
-
     {
-        "question": "What eligibility criteria must a customer meet to apply for a loan?",
+        "question": "I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?",
         "expected_policy": "POL-LOAN-006"
     },
-
     {
-        "question": "What service fees can a bank charge its customers?",
+        "question": "There is an unexpected deduction from my account. How can I find out what it is for?",
         "expected_policy": "POL-FEE-007"
     },
-
     {
-        "question": "How does a customer dispute an unauthorized card transaction?",
+        "question": "Someone used my card without permission. How can I get the money back?",
         "expected_policy": "POL-DIS-008"
     },
-
     {
-        "question": "How can a customer submit and escalate a banking complaint?",
+        "question": "I contacted the bank about an issue, but nobody has resolved it. What can I do next?",
         "expected_policy": "POL-COM-009"
     },
-
     {
-        "question": "How can a customer reactivate a dormant bank account?",
+        "question": "I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",
         "expected_policy": "POL-ACD-010"
     }
 ]
-
 
 # ==========================================
 # 8. EVALUATE POLICY ROUTING
 # ==========================================
 
 def evaluate_policy_router():
-
-    top_k = 3
+    
+    top_k = 5
 
     total_questions = len(test_cases)
 
     top1_correct = 0
-    hit_at_k = 0
+    hit_at_3 = 0
+    hit_at_5 = 0
+    reciprocal_ranks = []
 
     print("\n")
     print("=" * 75)
@@ -329,13 +326,24 @@ def evaluate_policy_router():
                 policy["similarity"]
             )
 
-        # Top-1 accuracy
-        if retrieved_ids[0] == expected_policy:
+        # Top-1 Accuracy
+        if retrieved_ids and retrieved_ids[0] == expected_policy:
             top1_correct += 1
 
-        # Hit Rate@K
+        # Hit@3
+        if expected_policy in retrieved_ids[:3]:
+            hit_at_3 += 1
+
+        # Hit@5
+        if expected_policy in retrieved_ids[:5]:
+            hit_at_5 += 1
+
+        # Mean Reciprocal Rank (MRR)
         if expected_policy in retrieved_ids:
-            hit_at_k += 1
+            rank = retrieved_ids.index(expected_policy) + 1
+            reciprocal_ranks.append(1 / rank)
+        else:
+            reciprocal_ranks.append(0)
 
         print("\nExpected Policy:", expected_policy)
 
@@ -357,16 +365,18 @@ def evaluate_policy_router():
 
     top1_accuracy = top1_correct / total_questions
 
-    hit_rate = hit_at_k / total_questions
+    hit_at_3_rate = hit_at_3 / total_questions
+
+    hit_at_5_rate = hit_at_5 / total_questions
+
+    mrr = sum(reciprocal_ranks) / total_questions
 
     print("\n")
     print("=" * 75)
     print("FINAL EVALUATION RESULTS")
     print("=" * 75)
 
-    print(
-        f"Total Questions: {total_questions}"
-    )
+    print(f"Total Questions: {total_questions}")
 
     print(
         f"Top-1 Accuracy: {top1_correct}/{total_questions} "
@@ -374,13 +384,18 @@ def evaluate_policy_router():
     )
 
     print(
-        f"Hit Rate@{top_k}: {hit_at_k}/{total_questions} "
-        f"({hit_rate:.2%})"
+        f"Hit@3: {hit_at_3}/{total_questions} "
+        f"({hit_at_3_rate:.2%})"
     )
 
+    print(
+        f"Hit@5: {hit_at_5}/{total_questions} "
+        f"({hit_at_5_rate:.2%})"
+    )
+
+    print(f"Mean Reciprocal Rank (MRR): {mrr:.4f}")
+
     print("=" * 75)
-
-
 # ==========================================
 # 9. MAIN EXECUTION
 # ==========================================
