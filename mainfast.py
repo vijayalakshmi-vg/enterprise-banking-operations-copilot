@@ -1,14 +1,27 @@
 
 import uuid
+import logging
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field, field_validator
 
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
 from agent.agent import root_agent
+
+
+# --------------------------------------------------
+# Logging configuration
+# --------------------------------------------------
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 
 # --------------------------------------------------
@@ -38,13 +51,37 @@ runner = Runner(
 
 
 # --------------------------------------------------
-# Request schema
+# Request schema and validation
 # --------------------------------------------------
 
 class ChatRequest(BaseModel):
-    user_id: str
-    question: str
-    session_id: str | None = None
+
+    user_id: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    question: str = Field(
+        min_length=1,
+        max_length=4000
+    )
+
+    session_id: str | None = Field(
+        default=None,
+        max_length=100
+    )
+
+    @field_validator("user_id", "question")
+    @classmethod
+    def reject_whitespace_only(cls, value):
+        value = value.strip()
+
+        if not value:
+            raise ValueError(
+                "This field cannot contain only whitespace."
+            )
+
+        return value
 
 
 # --------------------------------------------------
@@ -53,19 +90,48 @@ class ChatRequest(BaseModel):
 
 @app.get("/")
 async def root():
+
     return {
         "message": "Banking Operations Copilot API is running"
     }
 
 
 # --------------------------------------------------
-# Health check endpoint
+# Liveness endpoint
 # --------------------------------------------------
 
 @app.get("/health")
 async def health():
+
     return {
         "status": "healthy"
+    }
+
+
+# --------------------------------------------------
+# Readiness endpoint
+# --------------------------------------------------
+
+@app.get("/ready")
+async def readiness():
+
+    if runner is None or session_service is None:
+
+        logger.error(
+            "Application dependencies are not initialized"
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Application is not ready to accept requests."
+        )
+
+    return {
+        "status": "ready",
+        "checks": {
+            "adk_runner": "initialized",
+            "session_service": "initialized"
+        }
     }
 
 
@@ -76,25 +142,36 @@ async def health():
 @app.post("/chat")
 async def chat(request: ChatRequest):
 
-    # Generate or reuse session ID
+    # 1. Generate or reuse session ID
     session_id = request.session_id or str(uuid.uuid4())
 
-    # Check whether session already exists
-    existing_session = await session_service.get_session(
-        app_name=APP_NAME,
-        user_id=request.user_id,
-        session_id=session_id
-    )
+    # 2. Session lookup and creation
+    try:
 
-    # Create session if it doesn't exist
-    if existing_session is None:
-        await session_service.create_session(
+        existing_session = await session_service.get_session(
             app_name=APP_NAME,
             user_id=request.user_id,
             session_id=session_id
         )
 
-    # Convert user question into ADK message
+        if existing_session is None:
+
+            await session_service.create_session(
+                app_name=APP_NAME,
+                user_id=request.user_id,
+                session_id=session_id
+            )
+
+    except Exception:
+
+        logger.exception("ADK session management failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to initialize your chat session. Please try again."
+        )
+
+    # 3. Convert user question into ADK message
     message = types.Content(
         role="user",
         parts=[
@@ -102,47 +179,66 @@ async def chat(request: ChatRequest):
         ]
     )
 
-    # --------------------------------------------------
-    # Execute ADK agent
-    # --------------------------------------------------
-
+    # 4. Execute ADK agent
     final_response = ""
 
-    async for event in runner.run_async(
-        user_id=request.user_id,
-        session_id=session_id,
-        new_message=message
-    ):
+    try:
 
-        # Log ADK tool calls and responses
-        if event.content:
+        async for event in runner.run_async(
+            user_id=request.user_id,
+            session_id=session_id,
+            new_message=message
+        ):
 
-            for part in event.content.parts or []:
+            # Log ADK tool calls and responses
+            if event.content:
 
-                if part.function_call:
-                    print(
-                        f"[ADK TOOL CALL] {part.function_call.name}",
-                        flush=True
-                    )
+                for part in event.content.parts or []:
 
-                if part.function_response:
-                    print(
-                        f"[ADK TOOL RESPONSE] {part.function_response.name}",
-                        flush=True
-                    )
+                    if part.function_call:
 
-        # Capture final agent response
-        if event.is_final_response() and event.content:
+                        logger.info(
+                            "ADK tool call: %s",
+                            part.function_call.name
+                        )
 
-            for part in event.content.parts or []:
+                    if part.function_response:
 
-                if part.text:
-                    final_response += part.text
+                        logger.info(
+                            "ADK tool response: %s",
+                            part.function_response.name
+                        )
 
-    # --------------------------------------------------
-    # Return API response
-    # --------------------------------------------------
+            # Capture final agent response
+            if event.is_final_response() and event.content:
 
+                for part in event.content.parts or []:
+
+                    if part.text:
+                        final_response += part.text
+
+    except Exception:
+
+        logger.exception("ADK agent execution failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="The banking assistant is temporarily unable to process your request."
+        )
+
+    # 5. Handle empty agent response
+    if not final_response.strip():
+
+        logger.warning(
+            "ADK agent returned an empty response"
+        )
+
+        final_response = (
+            "I couldn't generate a response at this time. "
+            "Please try again."
+        )
+
+    # 6. Return API response
     return {
         "user_id": request.user_id,
         "session_id": session_id,
