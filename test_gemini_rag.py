@@ -1,13 +1,16 @@
 
-import os
-
 import chromadb
-from dotenv import load_dotenv
+
 from google import genai
 from sentence_transformers import SentenceTransformer
 
+from config import get_gemini_api_key
 
-# 1. Configuration
+
+# --------------------------------------------------
+# Configuration
+# --------------------------------------------------
+
 CHROMA_PATH = "chroma_db"
 COLLECTION_NAME = "banking_faq_chunks"
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
@@ -15,41 +18,45 @@ GEMINI_MODEL_NAME = "gemini-3.8-flash"
 TOP_K = 3
 
 
+# --------------------------------------------------
+# Main execution
+# --------------------------------------------------
+
 def main():
-    # 2. Load Gemini API key
-    load_dotenv()
-    api_key = os.getenv("GEMINI_API_KEY")
 
-    if not api_key:
-        raise ValueError("GEMINI_API_KEY is missing from .env")
+    # 1. Initialize Gemini using centralized configuration
+    gemini_client = genai.Client(
+        api_key=get_gemini_api_key()
+    )
 
-    gemini_client = genai.Client(api_key=api_key)
+    # 2. Connect to the existing ChromaDB collection
+    chroma_client = chromadb.PersistentClient(
+        path=CHROMA_PATH
+    )
 
-    # 3. Connect to the existing ChromaDB collection
-    chroma_client = chromadb.PersistentClient(path=CHROMA_PATH)
     collection = chroma_client.get_collection(
         name=COLLECTION_NAME
     )
 
-    # 4. Load the same embedding model used during indexing
+    # 3. Load the embedding model used during indexing
     embedding_model = SentenceTransformer(
         EMBEDDING_MODEL_NAME
     )
 
-    # 5. Get a customer question
+    # 4. Get a customer question
     question = input("Enter a customer question: ").strip()
 
     if not question:
         print("Please enter a question.")
         return
 
-    # 6. Convert the question into an embedding
+    # 5. Convert the question into an embedding
     query_embedding = embedding_model.encode(
         question,
         normalize_embeddings=True
     ).tolist()
 
-    # 7. Retrieve the top 3 synthetic FAQ records
+    # 6. Retrieve the top 3 synthetic FAQ records
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=TOP_K,
@@ -62,13 +69,17 @@ def main():
     distances = results["distances"][0]
 
     if not documents:
-        print("No FAQ evidence was retrieved. I cannot verify an answer.")
+        print(
+            "No FAQ evidence was retrieved. "
+            "I cannot verify an answer."
+        )
         return
 
-    # 8. Build context from actual retrieved documents
+    # 7. Build context from retrieved documents
     context_parts = []
 
     for i, document in enumerate(documents):
+
         intent = metadatas[i].get("intent", "unknown")
         distance = distances[i]
 
@@ -82,6 +93,7 @@ def main():
     retrieved_context = "\n\n".join(context_parts)
 
     print("\nRetrieved FAQ documents:")
+
     for i, metadata in enumerate(metadatas):
         print(
             f"{i + 1}. Intent: "
@@ -89,8 +101,7 @@ def main():
             f"Distance: {distances[i]:.4f}"
         )
 
-    
-    # 9. Compare Gemini with and without retrieved context
+    # 8. Compare Gemini with and without retrieved context
 
     base_instructions = """
 You are an Enterprise Banking Operations Copilot.
@@ -107,7 +118,7 @@ You are an Enterprise Banking Operations Copilot.
 - Do not present unsupported assumptions as facts.
 """
 
-    # Test A: Include the actual ChromaDB results.
+    # Test A: With retrieved context
     prompt_with_context = f"""
 {base_instructions}
 
@@ -123,7 +134,7 @@ Customer question:
 Provide a concise response.
 """
 
-    # Test B: No retrieved documents.
+    # Test B: Without retrieved context
     prompt_without_context = f"""
 {base_instructions}
 
@@ -151,6 +162,7 @@ Provide a concise response.
 
     print("\n========== TEST B: WITHOUT RETRIEVAL ==========\n")
     print(response_b.text or "No text response returned.")
+
 
 if __name__ == "__main__":
     main()

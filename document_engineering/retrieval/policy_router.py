@@ -3,11 +3,11 @@ import os
 from pathlib import Path
 
 import chromadb
-from dotenv import load_dotenv
 from google import genai
+
+from config import get_gemini_api_key
+
 from document_engineering.retrieval.retrieve_documents import retrieve_documents
-
-
 # ==========================================
 # 1. PROJECT CONFIGURATION
 # ==========================================
@@ -28,23 +28,21 @@ DB_PATH = (
     / "chroma_db"
 )
 
+# Initialize ChromaDB client
+chroma_client = chromadb.PersistentClient(
+    path=str(DB_PATH)
+)
+
 COLLECTION_NAME = "banking_policy_catalog"
 MODEL_NAME = "gemini-embedding-001"
 # ==========================================
 # 2. INITIALIZE CLIENTS
 # ==========================================
 
-load_dotenv(PROJECT_ROOT / ".env")
 
-api_key = os.getenv("GEMINI_API_KEY")
-
-if not api_key:
-    raise ValueError("GEMINI_API_KEY not found in .env file")
-
-genai_client = genai.Client(api_key=api_key)
-
-chroma_client = chromadb.PersistentClient(
-    path=str(DB_PATH)
+# Initialize Gemini client using centralized configuration
+genai_client = genai.Client(
+    api_key=get_gemini_api_key()
 )
 
 

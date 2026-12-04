@@ -245,3 +245,4 @@ async def chat(request: ChatRequest):
         "question": request.question,
         "answer": final_response
     }
+    

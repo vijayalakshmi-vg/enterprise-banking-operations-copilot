@@ -1,33 +1,55 @@
 
-import os
 from pathlib import Path
 
 import chromadb
-from dotenv import load_dotenv
 from google import genai
+
+from config import get_gemini_api_key
+
 from document_engineering.retrieval.policy_router import (
     route_question,
     select_relevant_policies
 )
 
-# Load environment variables
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(PROJECT_ROOT / ".env")
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# --------------------------------------------------
+# Initialize Gemini client
+# --------------------------------------------------
 
+client = genai.Client(
+    api_key=get_gemini_api_key()
+)
+
+
+# --------------------------------------------------
 # Connect to ChromaDB
-DB_PATH = PROJECT_ROOT / "document_engineering" / "output" / "chroma_db"
+# --------------------------------------------------
 
-chroma_client = chromadb.PersistentClient(path=str(DB_PATH))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+DB_PATH = (
+    PROJECT_ROOT
+    / "document_engineering"
+    / "output"
+    / "chroma_db"
+)
+
+chroma_client = chromadb.PersistentClient(
+    path=str(DB_PATH)
+)
+
 collection = chroma_client.get_collection(
     name="banking_policies_v4"
 )
 
 
+# --------------------------------------------------
+# Generate grounded banking answer
+# --------------------------------------------------
+
 def generate_answer(question, selected_policy_ids, top_k=5):
 
-    # Generate query embedding
+    # 1. Generate query embedding
     embedding_response = client.models.embed_content(
         model="gemini-embedding-001",
         contents=question
@@ -35,16 +57,26 @@ def generate_answer(question, selected_policy_ids, top_k=5):
 
     query_embedding = embedding_response.embeddings[0].values
 
-    # Retrieve relevant policy chunks
+    # 2. Retrieve relevant policy chunks
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=top_k,
-        where={"document_id": {"$in": selected_policy_ids}},
-        include=["documents", "metadatas", "distances"]
+        where={
+            "document_id": {
+                "$in": selected_policy_ids
+            }
+        },
+        include=[
+            "documents",
+            "metadatas",
+            "distances"
+        ]
     )
 
+    # 3. Construct policy context
     context = "\n\n".join(results["documents"][0])
 
+    # 4. Construct grounded prompt
     prompt = f"""
 You are a banking operations assistant.
 
@@ -66,12 +98,13 @@ User Question:
 Answer:
 """
 
-    # Generate grounded answer
+    # 5. Generate grounded answer
     response = client.models.generate_content(
         model="gemini-3.8-flash",
         contents=prompt
     )
 
+    # 6. Display results
     print("\nUser Question:")
     print(question)
 
@@ -80,17 +113,28 @@ Answer:
 
     print("\nGenerated Answer:")
     print(response.text)
+
     return response.text
+
+
+# --------------------------------------------------
+# Manual testing
+# --------------------------------------------------
 
 if __name__ == "__main__":
 
-    question = "What is the exact list of identity documents accepted by the bank?"
+    question = (
+        "What is the exact list of identity documents "
+        "accepted by the bank?"
+    )
 
     # Step 1: Route question to relevant policies
     routing_results = route_question(question)
 
     # Step 2: Select relevant policies
-    selected_policies = select_relevant_policies(routing_results)
+    selected_policies = select_relevant_policies(
+        routing_results
+    )
 
     # Step 3: Extract policy IDs
     selected_policy_ids = [
@@ -101,4 +145,7 @@ if __name__ == "__main__":
     print("\nSelected Policy IDs:", selected_policy_ids)
 
     # Step 4: Generate answer using filtered retrieval
-    generate_answer(question, selected_policy_ids)
+    generate_answer(
+        question,
+        selected_policy_ids
+    )

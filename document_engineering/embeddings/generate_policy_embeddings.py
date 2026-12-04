@@ -1,24 +1,35 @@
 
-import os
 import json
 from pathlib import Path
-from dotenv import load_dotenv
-from google import genai
 
+from google import genai
+from config import get_gemini_api_key
+
+
+# --------------------------------------------------
 # Project paths
+# --------------------------------------------------
+
 ROOT = Path(__file__).resolve().parent.parent
-PROJECT_ROOT = ROOT.parent
 
 INPUT_FILE = ROOT / "policies" / "policy_catalog.json"
 OUTPUT_FILE = ROOT / "output" / "policy_embeddings.json"
 
-# Load API key
-load_dotenv(PROJECT_ROOT / ".env")
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# --------------------------------------------------
+# Initialize Gemini client
+# --------------------------------------------------
+
+client = genai.Client(
+    api_key=get_gemini_api_key()
+)
 
 MODEL_NAME = "gemini-embedding-001"
 
+
+# --------------------------------------------------
+# Generate policy embeddings
+# --------------------------------------------------
 
 def generate_policy_embeddings(policies):
 
@@ -52,6 +63,10 @@ def generate_policy_embeddings(policies):
 
     return embedded_policies
 
+
+# --------------------------------------------------
+# Main execution
+# --------------------------------------------------
 
 def main():
 

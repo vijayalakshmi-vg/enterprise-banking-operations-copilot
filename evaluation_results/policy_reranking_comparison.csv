@@ -1,0 +1,401 @@
+question,configuration,chunk_rank,chunk_id,document_id,content,reranker_score
+I moved recently. How can I make sure the bank has my new home address?,B,1,chunk_0046,POL-KYC-005,"Policy: POL-KYC-005
+Section: 6. Address Verification
+Topic: 6.1 Proof of Address
+Content: Applicants must provide an approved proof-of-address document. For this synthetic policy, acceptable documents include: - Utility bill. - Government-issued address certificate. - Bank statement from another financial institution. **Rule ID:** KYC-ADDR-001",
+I moved recently. How can I make sure the bank has my new home address?,B,2,chunk_0048,POL-KYC-005,"Policy: POL-KYC-005
+Section: 6. Address Verification
+Topic: 6.3 Address Mismatch
+Content: If the address entered in the application differs from the submitted proof-of-address document, the application must be referred for additional review. **Rule ID:** KYC-ADDR-003",
+I moved recently. How can I make sure the bank has my new home address?,B,3,chunk_0047,POL-KYC-005,"Policy: POL-KYC-005
+Section: 6. Address Verification
+Topic: 6.2 Document Recency
+Content: Proof-of-address documents must be dated within the previous 90 calendar days. Documents outside this period must be rejected under the standard procedure. **Rule ID:** KYC-ADDR-002",
+I moved recently. How can I make sure the bank has my new home address?,B,4,chunk_0041,POL-KYC-005,"Policy: POL-KYC-005
+Section: 4. Account Opening Application
+Topic: 4.2 Application Submission
+Content: The application must be submitted through an approved banking channel. Each application must receive a unique application reference number. **Rule ID:** KYC-APP-002",
+I moved recently. How can I make sure the bank has my new home address?,B,5,chunk_0059,POL-KYC-005,"Policy: POL-KYC-005
+Section: 10. Account Activation
+Topic: 10.2 Activation Confirmation
+Content: After successful activation, the system must record the account reference and activation status. The applicant should receive an activation confirmation notification. **Rule ID:** KYC-ACT-002",
+I moved recently. How can I make sure the bank has my new home address?,C,1,chunk_0064,POL-KYC-005,"Policy: POL-KYC-005
+Section: 14. Definitions
+Topic: 14. Definitions
+Content: | Term | Definition | |---|---| | KYC | Know Your Customer verification process | | Applicant | Individual requesting a new banking account | | Identity document | Official document used to establish an individual's identity | | Proof of address | Document supporting an applicant's residential address | | Pending application | Application awaiting information or verification | | Manual review | Verification performed by authorized personnel | | Risk classification | Categorization of an application based on applicable risk criteria | | Account activation | Process of enabling an approved banking account |",-8.666925430297852
+I moved recently. How can I make sure the bank has my new home address?,C,2,chunk_0036,POL-KYC-005,"Policy: POL-KYC-005
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines the requirements and procedures for opening new personal banking accounts and completing Know Your Customer (KYC) verification. It establishes customer eligibility, documentation requirements, identity verification, risk assessment, application review and account activation procedures.",-10.637164115905762
+I moved recently. How can I make sure the bank has my new home address?,C,3,chunk_0046,POL-KYC-005,"Policy: POL-KYC-005
+Section: 6. Address Verification
+Topic: 6.1 Proof of Address
+Content: Applicants must provide an approved proof-of-address document. For this synthetic policy, acceptable documents include: - Utility bill. - Government-issued address certificate. - Bank statement from another financial institution. **Rule ID:** KYC-ADDR-001",-10.861236572265625
+I moved recently. How can I make sure the bank has my new home address?,C,4,chunk_0037,POL-KYC-005,"Policy: POL-KYC-005
+Section: 2. Scope
+Topic: 2. Scope
+Content: This policy applies to individuals applying for personal banking accounts through the synthetic banking platform. It covers: - Customer eligibility. - Account opening applications. - Identity document requirements. - Address verification. - KYC verification. - Customer risk assessment. - Application approval and rejection. - Account activation. - Exceptions and escalation. Business banking and corporate customer onboarding are outside the scope of this demonstration policy.",-11.195671081542969
+I moved recently. How can I make sure the bank has my new home address?,C,5,chunk_0047,POL-KYC-005,"Policy: POL-KYC-005
+Section: 6. Address Verification
+Topic: 6.2 Document Recency
+Content: Proof-of-address documents must be dated within the previous 90 calendar days. Documents outside this period must be rejected under the standard procedure. **Rule ID:** KYC-ADDR-002",-11.310019493103027
+"My account was debited, but the recipient says the money never arrived. What can I do?",B,1,chunk_0241,POL-FTO-002,"Policy: POL-FTO-002
+Section: 6. Transfer Reversals
+Topic: 6.2 Reversal of Failed Transfers
+Content: If a failed transaction has resulted in a temporary debit, the payment operations team must investigate the transaction and determine whether a correction is required. **Rule ID:** FTO-REV-002",
+"My account was debited, but the recipient says the money never arrived. What can I do?",B,2,chunk_0242,POL-FTO-002,"Policy: POL-FTO-002
+Section: 6. Transfer Reversals
+Topic: 6.3 Reversal of Completed Transfers
+Content: Completed transfers cannot automatically be reversed through the standard failed-transaction procedure. The customer must submit an investigation request for review by the Payments Operations team. **Rule ID:** FTO-REV-003",
+"My account was debited, but the recipient says the money never arrived. What can I do?",B,3,chunk_0244,POL-FTO-002,"Policy: POL-FTO-002
+Section: 7. Delayed Transfers
+Topic: 7.2 Required Information
+Content: The investigation request should include: - Transaction reference number. - Transfer date. - Transfer amount. - Originating account reference. - Destination institution. - Available transaction status. **Rule ID:** FTO-DELAY-001",
+"My account was debited, but the recipient says the money never arrived. What can I do?",B,4,chunk_0240,POL-FTO-002,"Policy: POL-FTO-002
+Section: 6. Transfer Reversals
+Topic: 6.1 Reversal Eligibility
+Content: A customer may request an investigation into a transfer that appears to have been processed incorrectly. A reversal request does not guarantee that funds will be returned. **Rule ID:** FTO-REV-001",
+"My account was debited, but the recipient says the money never arrived. What can I do?",B,5,chunk_0243,POL-FTO-002,"Policy: POL-FTO-002
+Section: 7. Delayed Transfers
+Topic: 7.1 Investigation Criteria
+Content: A transfer must be investigated when it exceeds the applicable processing timeline and has not received final confirmation.",
+"My account was debited, but the recipient says the money never arrived. What can I do?",C,1,chunk_0241,POL-FTO-002,"Policy: POL-FTO-002
+Section: 6. Transfer Reversals
+Topic: 6.2 Reversal of Failed Transfers
+Content: If a failed transaction has resulted in a temporary debit, the payment operations team must investigate the transaction and determine whether a correction is required. **Rule ID:** FTO-REV-002",-6.170811653137207
+"My account was debited, but the recipient says the money never arrived. What can I do?",C,2,chunk_0109,POL-CARD-003,"Policy: POL-CARD-003
+Section: 8. Card Delivery and Tracking
+Topic: 8.2 Delayed Delivery
+Content: Customers who have not received a card within the expected delivery period may request a delivery investigation. The request should include the card order reference and dispatch date. **Rule ID:** CARD-DEL-002",-8.648448944091797
+"My account was debited, but the recipient says the money never arrived. What can I do?",C,3,chunk_0104,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.3 Fraud Investigation
+Content: If unauthorized transactions are reported, the case must be referred to the Account Security and Fraud Operations team. The customer must receive a case reference. **Rule ID:** CARD-LOSS-003",-8.944671630859375
+"My account was debited, but the recipient says the money never arrived. What can I do?",C,4,chunk_0240,POL-FTO-002,"Policy: POL-FTO-002
+Section: 6. Transfer Reversals
+Topic: 6.1 Reversal Eligibility
+Content: A customer may request an investigation into a transfer that appears to have been processed incorrectly. A reversal request does not guarantee that funds will be returned. **Rule ID:** FTO-REV-001",-9.018180847167969
+"My account was debited, but the recipient says the money never arrived. What can I do?",C,5,chunk_0116,POL-CARD-003,"Policy: POL-CARD-003
+Section: 12. Definitions
+Topic: 12. Definitions
+Content: | Term | Definition | |---|---| | Debit card | A payment card linked to an eligible bank account | | Card activation | Process of enabling a newly issued card | | PIN | Personal Identification Number used for card authentication | | Card blocking | Restricting further use of a card | | Replacement card | A new card issued to replace an existing card | | Dispatch date | Date on which the card is handed over for delivery | | Business day | A working day excluding weekends and designated bank holidays |",-9.232806205749512
+I can't find my debit card. How can I prevent someone from using it?,B,1,chunk_0102,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.1 Reporting Requirements
+Content: Customers must report lost or stolen cards immediately through an approved banking channel. The report must include the customer reference and available card identification information. Customers must never be asked to disclose their complete PIN or password. **Rule ID:** CARD-LOSS-001",
+I can't find my debit card. How can I prevent someone from using it?,B,2,chunk_0092,POL-CARD-003,"Policy: POL-CARD-003
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines the operational procedures for issuing, activating, managing, replacing and securing customer debit cards. It establishes requirements for card activation, PIN management, lost or stolen card reporting, replacement requests, delivery timelines and transaction restrictions.",
+I can't find my debit card. How can I prevent someone from using it?,B,3,chunk_0103,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.2 Card Blocking
+Content: After a verified lost or stolen card report, the card must be blocked to prevent further authorized transactions. **Rule ID:** CARD-LOSS-002",
+I can't find my debit card. How can I prevent someone from using it?,B,4,chunk_0094,POL-CARD-003,"Policy: POL-CARD-003
+Section: 3. Card Issuance
+Topic: 3.1 Eligibility
+Content: Customers with eligible active personal banking accounts may request a debit card. Card issuance is subject to account eligibility and identity verification. **Rule ID:** CARD-ISS-001",
+I can't find my debit card. How can I prevent someone from using it?,B,5,chunk_0093,POL-CARD-003,"Policy: POL-CARD-003
+Section: 2. Scope
+Topic: 2. Scope
+Content: This policy applies to individual customers holding eligible personal banking debit cards. It covers: - Card issuance and activation. - PIN creation and changes. - Lost or stolen card reporting. - Damaged card replacement. - Card delivery and tracking. - Card transaction restrictions. - Card-related escalation procedures. Credit card operations are outside the scope of this demonstration policy.",
+I can't find my debit card. How can I prevent someone from using it?,C,1,chunk_0094,POL-CARD-003,"Policy: POL-CARD-003
+Section: 3. Card Issuance
+Topic: 3.1 Eligibility
+Content: Customers with eligible active personal banking accounts may request a debit card. Card issuance is subject to account eligibility and identity verification. **Rule ID:** CARD-ISS-001",-6.891158580780029
+I can't find my debit card. How can I prevent someone from using it?,C,2,chunk_0103,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.2 Card Blocking
+Content: After a verified lost or stolen card report, the card must be blocked to prevent further authorized transactions. **Rule ID:** CARD-LOSS-002",-7.143767356872559
+I can't find my debit card. How can I prevent someone from using it?,C,3,chunk_0116,POL-CARD-003,"Policy: POL-CARD-003
+Section: 12. Definitions
+Topic: 12. Definitions
+Content: | Term | Definition | |---|---| | Debit card | A payment card linked to an eligible bank account | | Card activation | Process of enabling a newly issued card | | PIN | Personal Identification Number used for card authentication | | Card blocking | Restricting further use of a card | | Replacement card | A new card issued to replace an existing card | | Dispatch date | Date on which the card is handed over for delivery | | Business day | A working day excluding weekends and designated bank holidays |",-7.448912620544434
+I can't find my debit card. How can I prevent someone from using it?,C,4,chunk_0092,POL-CARD-003,"Policy: POL-CARD-003
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines the operational procedures for issuing, activating, managing, replacing and securing customer debit cards. It establishes requirements for card activation, PIN management, lost or stolen card reporting, replacement requests, delivery timelines and transaction restrictions.",-7.917819499969482
+I can't find my debit card. How can I prevent someone from using it?,C,5,chunk_0093,POL-CARD-003,"Policy: POL-CARD-003
+Section: 2. Scope
+Topic: 2. Scope
+Content: This policy applies to individual customers holding eligible personal banking debit cards. It covers: - Card issuance and activation. - PIN creation and changes. - Lost or stolen card reporting. - Damaged card replacement. - Card delivery and tracking. - Card transaction restrictions. - Card-related escalation procedures. Credit card operations are outside the scope of this demonstration policy.",-8.270339965820312
+I noticed some activity in my account that I don't recognize. What should I do?,B,1,chunk_0072,POL-SEC-004,"Policy: POL-SEC-004
+Section: 4. Unauthorized Transaction Reporting
+Topic: 4.1 Customer Reporting
+Content: Customers who identify transactions they do not recognize must report them through an approved banking channel. The report should include: - Transaction reference number. - Transaction date. - Transaction amount. - Transaction description. - Reason the transaction is disputed. Customers must not disclose their full passwords, PINs or one-time authentication codes when reporting suspected fraud. **Rule ID:** SEC-UNAUTH-001",
+I noticed some activity in my account that I don't recognize. What should I do?,B,2,chunk_0069,POL-SEC-004,"Policy: POL-SEC-004
+Section: 3. Suspicious Account Activity
+Topic: 3.1 Identification
+Content: An account may be flagged for review when unusual activity is identified by the bank's monitoring system. Examples include: - Multiple transactions inconsistent with established account activity. - Unusual transaction locations. - Repeated unsuccessful authentication attempts. - Unexpected changes to registered customer information. - Transaction patterns identified by security monitoring controls. A flagged transaction does not automatically establish that fraud has occurred. **Rule ID:** SEC-SUS-001",
+I noticed some activity in my account that I don't recognize. What should I do?,B,3,chunk_0067,POL-SEC-004,"Policy: POL-SEC-004
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines procedures for identifying suspicious account activity, reporting suspected fraud, applying account security restrictions, investigating unauthorized transactions and escalating security incidents. Its objective is to protect customer accounts and ensure that security incidents are handled consistently.",
+I noticed some activity in my account that I don't recognize. What should I do?,B,4,chunk_0089,POL-SEC-004,"Policy: POL-SEC-004
+Section: 11. Definitions
+Topic: 11. Definitions
+Content: | Term | Definition | |---|---| | Suspicious activity | Account activity that requires additional security review | | Unauthorized transaction | A transaction reported or identified as potentially not authorized by the customer | | Account restriction | A limitation applied to selected account operations | | Fraud investigation | A formal review of suspected fraudulent activity | | Security incident | An event that may compromise account or customer information security | | Investigation reference | A unique identifier assigned to a security case | | Authorized personnel | Employees or systems permitted to perform specified security operations |",
+I noticed some activity in my account that I don't recognize. What should I do?,B,5,chunk_0074,POL-SEC-004,"Policy: POL-SEC-004
+Section: 4. Unauthorized Transaction Reporting
+Topic: 4.3 Initial Assessment
+Content: The Fraud Operations team must assess the report and determine whether immediate protective action is required. The existence of a customer complaint alone does not establish that a transaction was fraudulent. **Rule ID:** SEC-UNAUTH-003",
+I noticed some activity in my account that I don't recognize. What should I do?,C,1,chunk_0069,POL-SEC-004,"Policy: POL-SEC-004
+Section: 3. Suspicious Account Activity
+Topic: 3.1 Identification
+Content: An account may be flagged for review when unusual activity is identified by the bank's monitoring system. Examples include: - Multiple transactions inconsistent with established account activity. - Unusual transaction locations. - Repeated unsuccessful authentication attempts. - Unexpected changes to registered customer information. - Transaction patterns identified by security monitoring controls. A flagged transaction does not automatically establish that fraud has occurred. **Rule ID:** SEC-SUS-001",-2.789591073989868
+I noticed some activity in my account that I don't recognize. What should I do?,C,2,chunk_0072,POL-SEC-004,"Policy: POL-SEC-004
+Section: 4. Unauthorized Transaction Reporting
+Topic: 4.1 Customer Reporting
+Content: Customers who identify transactions they do not recognize must report them through an approved banking channel. The report should include: - Transaction reference number. - Transaction date. - Transaction amount. - Transaction description. - Reason the transaction is disputed. Customers must not disclose their full passwords, PINs or one-time authentication codes when reporting suspected fraud. **Rule ID:** SEC-UNAUTH-001",-3.760862350463867
+I noticed some activity in my account that I don't recognize. What should I do?,C,3,chunk_0071,POL-SEC-004,"Policy: POL-SEC-004
+Section: 3. Suspicious Account Activity
+Topic: 3.3 Customer Notification
+Content: Where appropriate and permitted by security procedures, customers must be notified about suspicious activity affecting their accounts. Notifications must not disclose sensitive security monitoring information. **Rule ID:** SEC-SUS-003",-4.609947204589844
+I noticed some activity in my account that I don't recognize. What should I do?,C,4,chunk_0070,POL-SEC-004,"Policy: POL-SEC-004
+Section: 3. Suspicious Account Activity
+Topic: 3.2 Initial Review
+Content: The Account Security team must review flagged activity and determine whether additional investigation is required. The review must consider transaction details, account history and available security information. **Rule ID:** SEC-SUS-002",-5.387024879455566
+I noticed some activity in my account that I don't recognize. What should I do?,C,5,chunk_0067,POL-SEC-004,"Policy: POL-SEC-004
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines procedures for identifying suspicious account activity, reporting suspected fraud, applying account security restrictions, investigating unauthorized transactions and escalating security incidents. Its objective is to protect customer accounts and ensure that security incidents are handled consistently.",-5.472311019897461
+I want to open a bank account. What should I prepare before visiting the bank?,B,1,chunk_0036,POL-KYC-005,"Policy: POL-KYC-005
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines the requirements and procedures for opening new personal banking accounts and completing Know Your Customer (KYC) verification. It establishes customer eligibility, documentation requirements, identity verification, risk assessment, application review and account activation procedures.",
+I want to open a bank account. What should I prepare before visiting the bank?,B,2,chunk_0040,POL-KYC-005,"Policy: POL-KYC-005
+Section: 4. Account Opening Application
+Topic: 4.1 Required Information
+Content: Applicants must provide: - Full legal name. - Date of birth. - Residential address. - Registered phone number. - Email address. - Required identity document information. **Rule ID:** KYC-APP-001",
+I want to open a bank account. What should I prepare before visiting the bank?,B,3,chunk_0046,POL-KYC-005,"Policy: POL-KYC-005
+Section: 6. Address Verification
+Topic: 6.1 Proof of Address
+Content: Applicants must provide an approved proof-of-address document. For this synthetic policy, acceptable documents include: - Utility bill. - Government-issued address certificate. - Bank statement from another financial institution. **Rule ID:** KYC-ADDR-001",
+I want to open a bank account. What should I prepare before visiting the bank?,B,4,chunk_0038,POL-KYC-005,"Policy: POL-KYC-005
+Section: 3. Customer Eligibility
+Topic: 3.1 Basic Eligibility
+Content: Applicants must meet the following synthetic demonstration requirements: 1. The applicant must be at least 18 years old. 2. The applicant must provide valid identity information. 3. The applicant must provide the required supporting documents. 4. The applicant must successfully complete the applicable verification procedures. **Rule ID:** KYC-ELIG-001",
+I want to open a bank account. What should I prepare before visiting the bank?,B,5,chunk_0041,POL-KYC-005,"Policy: POL-KYC-005
+Section: 4. Account Opening Application
+Topic: 4.2 Application Submission
+Content: The application must be submitted through an approved banking channel. Each application must receive a unique application reference number. **Rule ID:** KYC-APP-002",
+I want to open a bank account. What should I prepare before visiting the bank?,C,1,chunk_0036,POL-KYC-005,"Policy: POL-KYC-005
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines the requirements and procedures for opening new personal banking accounts and completing Know Your Customer (KYC) verification. It establishes customer eligibility, documentation requirements, identity verification, risk assessment, application review and account activation procedures.",-2.8964805603027344
+I want to open a bank account. What should I prepare before visiting the bank?,C,2,chunk_0041,POL-KYC-005,"Policy: POL-KYC-005
+Section: 4. Account Opening Application
+Topic: 4.2 Application Submission
+Content: The application must be submitted through an approved banking channel. Each application must receive a unique application reference number. **Rule ID:** KYC-APP-002",-7.533287048339844
+I want to open a bank account. What should I prepare before visiting the bank?,C,3,chunk_0037,POL-KYC-005,"Policy: POL-KYC-005
+Section: 2. Scope
+Topic: 2. Scope
+Content: This policy applies to individuals applying for personal banking accounts through the synthetic banking platform. It covers: - Customer eligibility. - Account opening applications. - Identity document requirements. - Address verification. - KYC verification. - Customer risk assessment. - Application approval and rejection. - Account activation. - Exceptions and escalation. Business banking and corporate customer onboarding are outside the scope of this demonstration policy.",-8.134462356567383
+I want to open a bank account. What should I prepare before visiting the bank?,C,4,chunk_0064,POL-KYC-005,"Policy: POL-KYC-005
+Section: 14. Definitions
+Topic: 14. Definitions
+Content: | Term | Definition | |---|---| | KYC | Know Your Customer verification process | | Applicant | Individual requesting a new banking account | | Identity document | Official document used to establish an individual's identity | | Proof of address | Document supporting an applicant's residential address | | Pending application | Application awaiting information or verification | | Manual review | Verification performed by authorized personnel | | Risk classification | Categorization of an application based on applicable risk criteria | | Account activation | Process of enabling an approved banking account |",-9.445818901062012
+I want to open a bank account. What should I prepare before visiting the bank?,C,5,chunk_0042,POL-KYC-005,"Policy: POL-KYC-005
+Section: 4. Account Opening Application
+Topic: 4.3 Incomplete Applications
+Content: Applications containing missing mandatory information must be classified as incomplete. The applicant must be notified about the missing information required to continue processing. **Rule ID:** KYC-APP-003",-10.508557319641113
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,B,1,chunk_0257,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 4. Loan Eligibility and Assessment
+Topic: 4.1 Income Assessment
+Content: The applicant's declared income must be reviewed as part of the lending assessment. Supporting income documentation may be requested when additional verification is required. **Rule ID:** LOAN-ELIG-001",
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,B,2,chunk_0262,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 5. Required Documentation
+Topic: 5.2 Income Documents
+Content: For this synthetic policy, accepted income documents include: - Recent salary statements. - Employer-issued income certificates. - Approved income verification records. The lending team may request additional documents when submitted information is incomplete. **Rule ID:** LOAN-DOC-002",
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,B,3,chunk_0254,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 3. Loan Application
+Topic: 3.2 Application Information
+Content: Applicants must provide: - Full legal name. - Date of birth. - Residential address. - Employment information. - Monthly income. - Existing financial obligations. - Requested loan amount. - Preferred repayment period. **Rule ID:** LOAN-APP-002",
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,B,4,chunk_0259,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 4. Loan Eligibility and Assessment
+Topic: 4.3 Credit Assessment
+Content: The lending assessment must consider available credit information, repayment capacity and applicable internal lending criteria. A credit assessment result alone must not automatically guarantee loan approval. **Rule ID:** LOAN-ELIG-003",
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,B,5,chunk_0258,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 4. Loan Eligibility and Assessment
+Topic: 4.2 Existing Financial Obligations
+Content: Existing financial obligations must be considered when assessing the applicant's repayment capacity. **Rule ID:** LOAN-ELIG-002",
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,C,1,chunk_0257,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 4. Loan Eligibility and Assessment
+Topic: 4.1 Income Assessment
+Content: The applicant's declared income must be reviewed as part of the lending assessment. Supporting income documentation may be requested when additional verification is required. **Rule ID:** LOAN-ELIG-001",-6.0329060554504395
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,C,2,chunk_0253,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 3. Loan Application
+Topic: 3.1 Application Eligibility
+Content: Applicants must: 1. Be at least 18 years old. 2. Hold an eligible personal banking profile. 3. Provide complete application information. 4. Complete the required identity verification procedures. 5. Meet the applicable synthetic lending assessment criteria. **Rule ID:** LOAN-APP-001",-8.30562686920166
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,C,3,chunk_0259,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 4. Loan Eligibility and Assessment
+Topic: 4.3 Credit Assessment
+Content: The lending assessment must consider available credit information, repayment capacity and applicable internal lending criteria. A credit assessment result alone must not automatically guarantee loan approval. **Rule ID:** LOAN-ELIG-003",-8.994779586791992
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,C,4,chunk_0260,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 4. Loan Eligibility and Assessment
+Topic: 4.4 Additional Assessment
+Content: Applications with inconsistent financial information or unresolved eligibility concerns must be referred for additional review. **Rule ID:** LOAN-ELIG-004",-9.368617057800293
+I have a regular income but I'm not sure whether I qualify for a bank loan. How can I check?,C,5,chunk_0258,POL-LOAN-006,"Policy: POL-LOAN-006
+Section: 4. Loan Eligibility and Assessment
+Topic: 4.2 Existing Financial Obligations
+Content: Existing financial obligations must be considered when assessing the applicant's repayment capacity. **Rule ID:** LOAN-ELIG-002",-9.511308670043945
+There is an unexpected deduction from my account. How can I find out what it is for?,B,1,chunk_0072,POL-SEC-004,"Policy: POL-SEC-004
+Section: 4. Unauthorized Transaction Reporting
+Topic: 4.1 Customer Reporting
+Content: Customers who identify transactions they do not recognize must report them through an approved banking channel. The report should include: - Transaction reference number. - Transaction date. - Transaction amount. - Transaction description. - Reason the transaction is disputed. Customers must not disclose their full passwords, PINs or one-time authentication codes when reporting suspected fraud. **Rule ID:** SEC-UNAUTH-001",
+There is an unexpected deduction from my account. How can I find out what it is for?,B,2,chunk_0171,POL-DIS-008,"Policy: POL-DIS-008
+Section: 3. Dispute Classification
+Topic: 3.1 Unauthorized Transactions
+Content: An unauthorized transaction is a transaction the customer states they did not initiate or approve. Examples include: - Card transactions the customer does not recognize. - Transactions reported after card details were compromised. - Suspicious online payments. **Rule ID:** DIS-UNAUTH-001",
+There is an unexpected deduction from my account. How can I find out what it is for?,B,3,chunk_0180,POL-DIS-008,"Policy: POL-DIS-008
+Section: 5. Supporting Evidence
+Topic: 5.1 Evidence for Unauthorized Transactions
+Content: Depending on the case, the investigation may require: - Customer confirmation that the transaction was not authorized. - Transaction details. - Relevant card security information. - Confirmation of when the customer noticed the activity. Customers must never be asked to disclose their PIN, password or one-time authentication code. **Rule ID:** DIS-EVID-001",
+There is an unexpected deduction from my account. How can I find out what it is for?,B,4,chunk_0184,POL-DIS-008,"Policy: POL-DIS-008
+Section: 6. Investigation Procedures
+Topic: 6.1 Transaction Verification
+Content: The dispute team must verify that the disputed transaction exists and matches the customer's reported details. **Rule ID:** DIS-INV-001",
+There is an unexpected deduction from my account. How can I find out what it is for?,B,5,chunk_0069,POL-SEC-004,"Policy: POL-SEC-004
+Section: 3. Suspicious Account Activity
+Topic: 3.1 Identification
+Content: An account may be flagged for review when unusual activity is identified by the bank's monitoring system. Examples include: - Multiple transactions inconsistent with established account activity. - Unusual transaction locations. - Repeated unsuccessful authentication attempts. - Unexpected changes to registered customer information. - Transaction patterns identified by security monitoring controls. A flagged transaction does not automatically establish that fraud has occurred. **Rule ID:** SEC-SUS-001",
+There is an unexpected deduction from my account. How can I find out what it is for?,C,1,chunk_0069,POL-SEC-004,"Policy: POL-SEC-004
+Section: 3. Suspicious Account Activity
+Topic: 3.1 Identification
+Content: An account may be flagged for review when unusual activity is identified by the bank's monitoring system. Examples include: - Multiple transactions inconsistent with established account activity. - Unusual transaction locations. - Repeated unsuccessful authentication attempts. - Unexpected changes to registered customer information. - Transaction patterns identified by security monitoring controls. A flagged transaction does not automatically establish that fraud has occurred. **Rule ID:** SEC-SUS-001",-7.418757438659668
+There is an unexpected deduction from my account. How can I find out what it is for?,C,2,chunk_0175,POL-DIS-008,"Policy: POL-DIS-008
+Section: 3. Dispute Classification
+Topic: 3.5 Refund Not Received
+Content: A refund dispute may be registered when a merchant confirms that a refund was initiated but the customer cannot identify the corresponding credit. The investigation must request the merchant refund reference or other supporting evidence when available. **Rule ID:** DIS-REFUND-001",-10.27578353881836
+There is an unexpected deduction from my account. How can I find out what it is for?,C,3,chunk_0070,POL-SEC-004,"Policy: POL-SEC-004
+Section: 3. Suspicious Account Activity
+Topic: 3.2 Initial Review
+Content: The Account Security team must review flagged activity and determine whether additional investigation is required. The review must consider transaction details, account history and available security information. **Rule ID:** SEC-SUS-002",-10.738153457641602
+There is an unexpected deduction from my account. How can I find out what it is for?,C,4,chunk_0172,POL-DIS-008,"Policy: POL-DIS-008
+Section: 3. Dispute Classification
+Topic: 3.2 Duplicate Transactions
+Content: A duplicate transaction occurs when the same payment appears to have been processed more than once for a single purchase or service. The investigation must compare transaction references, amounts, dates and merchant information. **Rule ID:** DIS-DUP-001",-10.912881851196289
+There is an unexpected deduction from my account. How can I find out what it is for?,C,5,chunk_0104,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.3 Fraud Investigation
+Content: If unauthorized transactions are reported, the case must be referred to the Account Security and Fraud Operations team. The customer must receive a case reference. **Rule ID:** CARD-LOSS-003",-10.943649291992188
+Someone used my card without permission. How can I get the money back?,B,1,chunk_0104,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.3 Fraud Investigation
+Content: If unauthorized transactions are reported, the case must be referred to the Account Security and Fraud Operations team. The customer must receive a case reference. **Rule ID:** CARD-LOSS-003",
+Someone used my card without permission. How can I get the money back?,B,2,chunk_0102,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.1 Reporting Requirements
+Content: Customers must report lost or stolen cards immediately through an approved banking channel. The report must include the customer reference and available card identification information. Customers must never be asked to disclose their complete PIN or password. **Rule ID:** CARD-LOSS-001",
+Someone used my card without permission. How can I get the money back?,B,3,chunk_0103,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.2 Card Blocking
+Content: After a verified lost or stolen card report, the card must be blocked to prevent further authorized transactions. **Rule ID:** CARD-LOSS-002",
+Someone used my card without permission. How can I get the money back?,B,4,chunk_0114,POL-CARD-003,"Policy: POL-CARD-003
+Section: 10. General Restrictions
+Topic: 10. General Restrictions
+Content: 1. Employees must never request a customer's complete PIN or password. 2. Lost or stolen cards must be blocked after verified reporting. 3. Replacement cards must not be dispatched to an unverified delivery address. 4. Card restrictions must only be removed by authorized personnel. 5. Card issuance, activation and replacement activities must be recorded for audit purposes. **Rule ID:** CARD-GEN-001",
+Someone used my card without permission. How can I get the money back?,B,5,chunk_0111,POL-CARD-003,"Policy: POL-CARD-003
+Section: 9. Card Transaction Restrictions
+Topic: 9.1 Security Restrictions
+Content: Cards may be temporarily restricted when suspicious transaction activity is identified. The restriction must be reviewed by the authorized security team. **Rule ID:** CARD-SEC-001",
+Someone used my card without permission. How can I get the money back?,C,1,chunk_0110,POL-CARD-003,"Policy: POL-CARD-003
+Section: 8. Card Delivery and Tracking
+Topic: 8.3 Incorrect Delivery Address
+Content: If a card is returned because of an incorrect delivery address, the customer must update and verify their registered address before another dispatch is arranged. **Rule ID:** CARD-DEL-003",-5.316198348999023
+Someone used my card without permission. How can I get the money back?,C,2,chunk_0103,POL-CARD-003,"Policy: POL-CARD-003
+Section: 6. Lost or Stolen Cards
+Topic: 6.2 Card Blocking
+Content: After a verified lost or stolen card report, the card must be blocked to prevent further authorized transactions. **Rule ID:** CARD-LOSS-002",-6.60390567779541
+Someone used my card without permission. How can I get the money back?,C,3,chunk_0114,POL-CARD-003,"Policy: POL-CARD-003
+Section: 10. General Restrictions
+Topic: 10. General Restrictions
+Content: 1. Employees must never request a customer's complete PIN or password. 2. Lost or stolen cards must be blocked after verified reporting. 3. Replacement cards must not be dispatched to an unverified delivery address. 4. Card restrictions must only be removed by authorized personnel. 5. Card issuance, activation and replacement activities must be recorded for audit purposes. **Rule ID:** CARD-GEN-001",-7.009380340576172
+Someone used my card without permission. How can I get the money back?,C,4,chunk_0113,POL-CARD-003,"Policy: POL-CARD-003
+Section: 9. Card Transaction Restrictions
+Topic: 9.3 Restriction Removal
+Content: A card restriction must not be removed until the required security verification and authorization are completed. **Rule ID:** CARD-SEC-003",-7.271267890930176
+Someone used my card without permission. How can I get the money back?,C,5,chunk_0105,POL-CARD-003,"Policy: POL-CARD-003
+Section: 7. Card Replacement
+Topic: 7.1 Replacement Eligibility
+Content: Customers may request a replacement card when the existing card is: - Lost. - Stolen. - Physically damaged. - Expired. Replacement requests are subject to identity verification. **Rule ID:** CARD-REP-001",-7.2944464683532715
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",B,1,chunk_0195,POL-DIS-008,"Policy: POL-DIS-008
+Section: 10. Processing Timelines
+Topic: 10. Processing Timelines
+Content: The following are synthetic demonstration processing targets: | Activity | Target Processing Time | |---|---| | Initial dispute acknowledgement | One business day | | Initial transaction review | Two business days | | Duplicate transaction investigation | Three business days | | ATM dispute investigation | Five business days | | Initial investigation update | Five business days | | Customer notification after final decision | Two business days | Chargeback processing timelines may depend on card network rules, merchant responses and external dependencies. These targets are not guaranteed resolution times. **Rule ID:** DIS-TIME-001",
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",B,2,chunk_0170,POL-DIS-008,"Policy: POL-DIS-008
+Section: 2. Scope
+Topic: 2. Scope
+Content: This policy applies to individual customers who report concerns involving: - Unauthorized card transactions. - Duplicate transactions. - Incorrect transaction amounts. - Goods or services not received. - Refunds not received. - Cash withdrawals not received. - Other eligible transaction disputes. Loan repayment disputes and general service complaints must be handled under their respective policies unless they directly involve a disputed transaction.",
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",B,3,chunk_0179,POL-DIS-008,"Policy: POL-DIS-008
+Section: 4. Dispute Registration
+Topic: 4.3 Incomplete Requests
+Content: If required information is missing, the dispute team must request the additional details needed to proceed. The request must remain marked as awaiting customer information until the required details are received. **Rule ID:** DIS-REG-003",
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",B,4,chunk_0176,POL-DIS-008,"Policy: POL-DIS-008
+Section: 3. Dispute Classification
+Topic: 3.6 Cash Withdrawal Not Received
+Content: A customer may dispute an ATM withdrawal when the account is debited but the requested cash is not dispensed or is only partially dispensed. The investigation must review the ATM transaction record and available terminal information. **Rule ID:** DIS-ATM-001",
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",B,5,chunk_0196,POL-DIS-008,"Policy: POL-DIS-008
+Section: 11. Exceptions and Escalation
+Topic: 11. Exceptions and Escalation
+Content: Cases must be escalated to the Dispute Resolution Manager when: - A customer reports suspected fraud. - The transaction evidence is inconsistent. - A chargeback deadline is approaching. - Required merchant evidence is unavailable. - The investigation exceeds its expected processing timeline. - A customer challenges the final investigation outcome. - The case involves multiple related transactions. Suspected fraud must also be handled under the Account Security and Fraud Policy. **Rule ID:** DIS-ESC-001",
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",C,1,chunk_0169,POL-DIS-008,"Policy: POL-DIS-008
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines the procedures for receiving, classifying, investigating and resolving customer disputes involving banking transactions and card payments. It establishes requirements for dispute registration, supporting evidence, investigation timelines, chargeback processing, customer communication and escalation.",-8.516796112060547
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",C,2,chunk_0177,POL-DIS-008,"Policy: POL-DIS-008
+Section: 4. Dispute Registration
+Topic: 4.1 Required Information
+Content: A dispute request should contain: - Customer account reference. - Transaction reference. - Transaction date. - Transaction amount and currency. - Merchant or ATM information, where applicable. - Dispute category. - Description of the issue. **Rule ID:** DIS-REG-001",-9.373744010925293
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",C,3,chunk_0176,POL-DIS-008,"Policy: POL-DIS-008
+Section: 3. Dispute Classification
+Topic: 3.6 Cash Withdrawal Not Received
+Content: A customer may dispute an ATM withdrawal when the account is debited but the requested cash is not dispensed or is only partially dispensed. The investigation must review the ATM transaction record and available terminal information. **Rule ID:** DIS-ATM-001",-9.518936157226562
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",C,4,chunk_0174,POL-DIS-008,"Policy: POL-DIS-008
+Section: 3. Dispute Classification
+Topic: 3.4 Goods or Services Not Received
+Content: A customer may dispute a card payment when the purchased goods or services were not delivered as agreed. The customer may be asked to provide order confirmations, merchant communications or delivery information. **Rule ID:** DIS-GOODS-001",-9.788337707519531
+"I contacted the bank about an issue, but nobody has resolved it. What can I do next?",C,5,chunk_0170,POL-DIS-008,"Policy: POL-DIS-008
+Section: 2. Scope
+Topic: 2. Scope
+Content: This policy applies to individual customers who report concerns involving: - Unauthorized card transactions. - Duplicate transactions. - Incorrect transaction amounts. - Goods or services not received. - Refunds not received. - Cash withdrawals not received. - Other eligible transaction disputes. Loan repayment disputes and general service complaints must be handled under their respective policies unless they directly involve a disputed transaction.",-9.8113431930542
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",B,1,chunk_0058,POL-KYC-005,"Policy: POL-KYC-005
+Section: 10. Account Activation
+Topic: 10.1 Activation Eligibility
+Content: An account may be activated only after the application has received final approval. **Rule ID:** KYC-ACT-001",
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",B,2,chunk_0036,POL-KYC-005,"Policy: POL-KYC-005
+Section: 1. Purpose
+Topic: 1. Purpose
+Content: This policy defines the requirements and procedures for opening new personal banking accounts and completing Know Your Customer (KYC) verification. It establishes customer eligibility, documentation requirements, identity verification, risk assessment, application review and account activation procedures.",
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",B,3,chunk_0060,POL-KYC-005,"Policy: POL-KYC-005
+Section: 10. Account Activation
+Topic: 10.3 Activation Restrictions
+Content: Accounts with incomplete KYC verification or unresolved mandatory compliance reviews must not be activated. **Rule ID:** KYC-ACT-003",
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",B,4,chunk_0039,POL-KYC-005,"Policy: POL-KYC-005
+Section: 3. Customer Eligibility
+Topic: 3.2 Ineligible Applications
+Content: Applications must not proceed to account activation when mandatory eligibility requirements are not satisfied. Incomplete applications may remain pending while additional information is requested. **Rule ID:** KYC-ELIG-002",
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",B,5,chunk_0045,POL-KYC-005,"Policy: POL-KYC-005
+Section: 5. Identity Document Verification
+Topic: 5.3 Identity Verification Failure
+Content: If automated identity verification fails, the application must be referred for an alternative verification procedure. An account must not be activated solely because the applicant submits an additional document without successful verification. **Rule ID:** KYC-ID-003",
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",C,1,chunk_0058,POL-KYC-005,"Policy: POL-KYC-005
+Section: 10. Account Activation
+Topic: 10.1 Activation Eligibility
+Content: An account may be activated only after the application has received final approval. **Rule ID:** KYC-ACT-001",-10.535343170166016
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",C,2,chunk_0041,POL-KYC-005,"Policy: POL-KYC-005
+Section: 4. Account Opening Application
+Topic: 4.2 Application Submission
+Content: The application must be submitted through an approved banking channel. Each application must receive a unique application reference number. **Rule ID:** KYC-APP-002",-10.716280937194824
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",C,3,chunk_0042,POL-KYC-005,"Policy: POL-KYC-005
+Section: 4. Account Opening Application
+Topic: 4.3 Incomplete Applications
+Content: Applications containing missing mandatory information must be classified as incomplete. The applicant must be notified about the missing information required to continue processing. **Rule ID:** KYC-APP-003",-10.774227142333984
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",C,4,chunk_0060,POL-KYC-005,"Policy: POL-KYC-005
+Section: 10. Account Activation
+Topic: 10.3 Activation Restrictions
+Content: Accounts with incomplete KYC verification or unresolved mandatory compliance reviews must not be activated. **Rule ID:** KYC-ACT-003",-10.774429321289062
+"I haven't used my savings account for a long time, and now I can't access it. How can I use it again?",C,5,chunk_0044,POL-KYC-005,"Policy: POL-KYC-005
+Section: 5. Identity Document Verification
+Topic: 5.2 Document Validity
+Content: Submitted identity documents must be valid and must not have expired. Documents with unreadable or inconsistent information must be referred for manual review. **Rule ID:** KYC-ID-002",-10.77607536315918

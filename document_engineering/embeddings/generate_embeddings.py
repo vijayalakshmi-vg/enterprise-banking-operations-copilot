@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from google import genai
-from dotenv import load_dotenv
+from config import get_gemini_api_key
 
 # Project paths
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,9 +11,11 @@ INPUT_FILE = ROOT / "output" / "chunks_v4.json"
 OUTPUT_FILE = ROOT / "output" / "embedded_chunks_v4.json"
 
 # Load Gemini API key from .env
-load_dotenv()
 
-client = genai.Client()
+
+client = genai.Client(
+    api_key=get_gemini_api_key()
+)
 
 MODEL_NAME = "gemini-embedding-001"
 
