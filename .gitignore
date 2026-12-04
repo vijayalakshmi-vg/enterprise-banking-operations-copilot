@@ -21,3 +21,8 @@ freeze_*.txt
 # Retrieval experiment outputs
 retrieval_test_output*.txt
 policy_router_gap_results*.txt
+
+# SQLite database files
+banking_sessions.db
+banking_sessions.db-shm
+banking_sessions.db-wal

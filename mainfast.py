@@ -1,12 +1,14 @@
 
 import uuid
 import logging
+from contextlib import asynccontextmanager
 
+from config import validate_config, get_database_url
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from google.adk.runners import Runner
-from google.adk.sessions import InMemorySessionService
+from google.adk.sessions import DatabaseSessionService
 from google.genai import types
 
 from agent.agent import root_agent
@@ -30,18 +32,18 @@ logger = logging.getLogger(__name__)
 
 APP_NAME = "banking_operations_copilot"
 
-app = FastAPI(
-    title="Enterprise Banking Operations Copilot",
-    description="API for the banking operations AI agent",
-    version="1.0.0"
-)
+
 
 
 # --------------------------------------------------
 # ADK session management
 # --------------------------------------------------
 
-session_service = InMemorySessionService()
+DB_URL = get_database_url()
+
+session_service = DatabaseSessionService(
+    db_url=DB_URL
+)
 
 runner = Runner(
     agent=root_agent,
@@ -49,7 +51,31 @@ runner = Runner(
     session_service=session_service
 )
 
+# --------------------------------------------------
+# Application startup and shutdown
+# --------------------------------------------------
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    logger.info("Starting Banking Operations Copilot API")
+
+    validate_config()
+    logger.info("Configuration validation successful")
+
+    await session_service.prepare_tables()
+    logger.info("Persistent session database initialized")
+
+    yield
+
+    logger.info("Shutting down Banking Operations Copilot API")
+
+app = FastAPI(
+    title="Enterprise Banking Operations Copilot",
+    description="API for the banking operations AI agent",
+    version="1.0.0",
+    lifespan=lifespan
+)
 # --------------------------------------------------
 # Request schema and validation
 # --------------------------------------------------

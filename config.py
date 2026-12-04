@@ -40,3 +40,16 @@ def validate_config() -> None:
     Raises RuntimeError if required settings are missing.
     """
     get_gemini_api_key()
+
+# --------------------------------------------------
+# Database configuration
+# --------------------------------------------------
+
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite+aiosqlite:///./banking_sessions.db"
+)
+
+
+def get_database_url() -> str:
+    return DATABASE_URL
