@@ -26,3 +26,17 @@ policy_router_gap_results*.txt
 banking_sessions.db
 banking_sessions.db-shm
 banking_sessions.db-wal
+
+# Python caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Docker and temporary backups
+*.tmp
+*.bak
+
+# Environment files
+.env.*
+!.env.example
