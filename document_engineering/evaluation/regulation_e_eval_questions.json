@@ -1,0 +1,187 @@
+
+[
+  {
+    "question_id": "RE001",
+    "question": "What is the consumer's liability for unauthorized electronic fund transfers?",
+    "expected_sections": ["1005.6"],
+    "question_type": "direct"
+  },
+  {
+    "question_id": "RE002",
+    "question": "How should a consumer notify a financial institution about an unauthorized transfer?",
+    "expected_sections": ["1005.6"],
+    "question_type": "paraphrased"
+  },
+  {
+    "question_id": "RE003",
+    "question": "What information must a financial institution provide when a consumer opens an electronic fund transfer service?",
+    "expected_sections": ["1005.7"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE004",
+    "question": "What are the general requirements for providing disclosures under Regulation E?",
+    "expected_sections": ["1005.4"],
+    "question_type": "conceptual"
+  },
+  {
+    "question_id": "RE005",
+    "question": "How must a financial institution handle errors reported by a consumer?",
+    "expected_sections": ["1005.11"],
+    "question_type": "direct"
+  },
+  {
+    "question_id": "RE006",
+    "question": "What information must appear on electronic terminal receipts and periodic statements?",
+    "expected_sections": ["1005.9"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE007",
+    "question": "What rules apply to recurring electronic payments authorized in advance?",
+    "expected_sections": ["1005.10"],
+    "question_type": "paraphrased"
+  },
+  {
+    "question_id": "RE008",
+    "question": "What requirements apply when a financial institution changes the terms of an electronic fund transfer service?",
+    "expected_sections": ["1005.8"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE009",
+    "question": "When can a financial institution issue an access device to a consumer without first receiving a request?",
+    "expected_sections": ["1005.5"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE010",
+    "question": "What types of accounts and electronic fund transfers are covered by Regulation E?",
+    "expected_sections": ["1005.2", "1005.3"],
+    "question_type": "conceptual"
+  },
+
+  {
+    "question_id": "RE011",
+    "question": "What information must be included in an electronic fund transfer receipt?",
+    "expected_sections": ["1005.9"],
+    "question_type": "paraphrased"
+  },
+  {
+    "question_id": "RE012",
+    "question": "What restrictions apply to a consumer's right to stop a preauthorized electronic fund transfer?",
+    "expected_sections": ["1005.10"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE013",
+    "question": "What procedures must financial institutions follow when investigating a consumer's reported transfer error?",
+    "expected_sections": ["1005.11"],
+    "question_type": "specific_requirement"
+  },
+  {
+  "question_id": "RE014",
+  "question": "How does Regulation E define telephone-initiated electronic fund transfers, and which telephone-initiated transfers are excluded?",
+  "expected_sections": ["1005.3"],
+  "question_type": "conceptual"
+    },
+  
+  {
+    "question_id": "RE015",
+    "question": "What rules govern the issuance and use of access devices?",
+    "expected_sections": ["1005.5"],
+    "question_type": "conceptual"
+  },
+  {
+  "question_id": "RE016",
+  "question": "How does the timing of a consumer's notification about a lost or stolen access device affect liability for unauthorized transfers?",
+  "expected_sections": ["1005.6"],
+  "question_type": "scenario"
+},
+  {
+    "question_id": "RE017",
+    "question": "What disclosures are required when the terms of an electronic fund transfer service change?",
+    "expected_sections": ["1005.8"],
+    "question_type": "paraphrased"
+  },
+  {
+    "question_id": "RE018",
+    "question": "What rules apply to electronic fund transfers involving payroll card accounts?",
+    "expected_sections": ["1005.18"],
+    "question_type": "specific_requirement"
+  },
+  {
+  "question_id": "RE019",
+  "question": "What transactions qualify as remittance transfers under Regulation E, and what general disclosure requirements apply?",
+  "expected_sections": ["1005.30", "1005.31"],
+  "question_type": "multi_section"
+},
+  {
+    "question_id": "RE020",
+    "question": "What information must a remittance transfer provider disclose before a consumer pays for a transfer?",
+    "expected_sections": ["1005.31"],
+    "question_type": "specific_requirement"
+  },
+
+  {
+  "question_id": "RE021",
+  "question": "Under what circumstances may state laws relating to electronic fund transfers be considered inconsistent with or preempted by Regulation E?",
+  "expected_sections": ["1005.12"],
+  "question_type": "conceptual"
+},
+  {
+  "question_id": "RE022",
+  "question": "How long must a person subject to Regulation E retain evidence of compliance, and when must investigation-related records be retained longer?",
+  "expected_sections": ["1005.13"],
+  "question_type": "conceptual"
+},
+ {
+  "question_id": "RE023",
+  "question": "What responsibilities apply to an electronic fund transfer service provider that issues an access device but does not hold the consumer's account?",
+  "expected_sections": ["1005.14"],
+  "question_type": "conceptual"
+},
+  {
+    "question_id": "RE024",
+    "question": "What protections apply to consumers receiving government benefits through electronic fund transfers?",
+    "expected_sections": ["1005.15"],
+    "question_type": "conceptual"
+  },
+  {
+  "question_id": "RE025",
+  "question": "What fee notice must an ATM operator provide before a consumer proceeds with an electronic fund transfer or balance inquiry?",
+  "expected_sections": ["1005.16"],
+  "question_type": "scenario"
+},
+  {
+    "question_id": "RE026",
+    "question": "What disclosures and protections apply to gift cards and gift certificates?",
+    "expected_sections": ["1005.20"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE027",
+    "question": "When may a remittance transfer provider use estimated amounts instead of exact amounts in required disclosures?",
+    "expected_sections": ["1005.32"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE028",
+    "question": "How must a remittance transfer provider investigate and resolve a consumer's reported error?",
+    "expected_sections": ["1005.33"],
+    "question_type": "specific_requirement"
+  },
+  {
+    "question_id": "RE029",
+    "question": "What cancellation and refund rights does a consumer have after requesting a remittance transfer?",
+    "expected_sections": ["1005.34"],
+    "question_type": "specific_requirement"
+  },
+  {
+  "question_id": "RE030",
+  "question": "When is a remittance transfer provider liable for violations committed by its agents?",
+  "expected_sections": ["1005.35"],
+  "question_type": "conceptual"
+}
+]
+
