@@ -1,4 +1,4 @@
-
+import re
 import json
 from pathlib import Path
 
@@ -77,7 +77,18 @@ def retrieve_chunks(question, top_k=TOP_K):
 
     return results
 
+# ==========================================
+# 6. NORMALIZE SECTION METADATA
+# ==========================================
 
+def extract_section_number(section):
+
+    if not section:
+        return None
+
+    match = re.search(r"1005\.\d+", str(section))
+
+    return match.group(0) if match else None
 # ==========================================
 # 6. EVALUATE EACH QUESTION
 # ==========================================
@@ -98,13 +109,16 @@ for question_data in questions:
         question_data["expected_sections"]
     )
 
+    print(f"Processing {question_id}...", flush=True)
     results = retrieve_chunks(question)
 
     retrieved_sections = []
 
     for metadata in results["metadatas"][0]:
 
-        section = metadata.get("section")
+        section = extract_section_number(
+            metadata.get("section")
+        )
 
         if section:
             retrieved_sections.append(section)
