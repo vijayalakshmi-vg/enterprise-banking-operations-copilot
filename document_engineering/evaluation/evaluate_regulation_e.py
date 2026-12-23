@@ -153,6 +153,25 @@ for question_data in questions:
         if section in expected_sections:
             reciprocal_rank = 1 / rank
             break
+    matching = []
+    total_expected_sections=0
+    total_matching_sections=0
+
+
+    for section in expected_sections:
+        if section in ranked_sections[:TOP_K]:
+            matching.append(section)
+
+    coverage = len(matching) / len(expected_sections)
+    all_sections_retrieved = len(expected_sections) == len(matching)
+
+    total_expected_sections += len(expected_sections)
+    total_matching_sections += len(matching)
+
+    all_sections_correct=0
+    if all_sections_retrieved:
+        all_sections_correct += 1
+        
 
     top1_correct += int(top1_match)
     hit_at_3 += int(hit3_match)
@@ -169,7 +188,10 @@ for question_data in questions:
         "top1_correct": top1_match,
         "hit_at_3": hit3_match,
         "hit_at_5": hit5_match,
-        "reciprocal_rank": reciprocal_rank
+        "reciprocal_rank": reciprocal_rank,
+        "matching":matching,
+        "coverage":coverage,
+        "all_sections_retrieved":all_sections_retrieved
 
     })
 
@@ -198,6 +220,11 @@ top1_accuracy = top1_correct / total_questions
 hit_at_3_rate = hit_at_3 / total_questions
 hit_at_5_rate = hit_at_5 / total_questions
 mrr = sum(reciprocal_ranks) / total_questions
+overall_section_coverage = (
+    total_matching_sections / total_expected_sections
+)
+
+all_sections_accuracy = all_sections_correct / total_questions
 
 print("\n")
 print("=" * 70)
@@ -223,6 +250,14 @@ print(
 
 print(f"MRR: {mrr:.4f}")
 
+print(f"Overall Section Coverage: {overall_section_coverage:.2%}")
+
+print(
+    f"All-Sections Accuracy: "
+    f"{all_sections_correct}/{total_questions} "
+    f"({all_sections_accuracy:.2%})"
+)
+
 # ==========================================
 # 8. SAVE RESULTS
 # ==========================================
@@ -237,7 +272,9 @@ summary = {
     "hit_at_3": hit_at_3_rate,
     "hit_at_5": hit_at_5_rate,
     "mrr": mrr,
-    "results": evaluation_results
+    "results": evaluation_results,
+    "overall_section_coverage": overall_section_coverage,
+    "all_sections_accuracy": all_sections_accuracy,
 }
 
 with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
