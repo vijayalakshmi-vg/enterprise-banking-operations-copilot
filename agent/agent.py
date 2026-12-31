@@ -66,6 +66,23 @@ transaction_mcp_toolset = MCPToolset(
         )
     )
 )
+import json
+from datetime import datetime
+
+def log_tool(tool, args, tool_context, tool_response):
+    entry = {
+        "time": datetime.now().isoformat(timespec="seconds"),
+        "request_id": tool_context.invocation_id,
+        "tool": tool.name,
+    }
+    if isinstance(tool_response, dict):
+        for key in ("predicted_intent", "confidence", "retrieved_sections"):
+            if key in tool_response:
+                entry[key] = tool_response[key]
+
+    with open(PROJECT_ROOT / "trace.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
+
 root_agent = Agent(
     name="banking_operations_agent",
     model="gemini-3.8-flash",
@@ -102,5 +119,6 @@ root_agent = Agent(
             search_banking_policy,
             transaction_mcp_toolset,
             search_regulation_e
-        ]
+        ],
+        after_tool_callback=log_tool,
 )

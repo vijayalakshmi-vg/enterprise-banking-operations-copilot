@@ -40,3 +40,6 @@ banking_sessions.db-wal
 # Environment files
 .env.*
 !.env.example
+
+trace.jsonl
+.adk/
