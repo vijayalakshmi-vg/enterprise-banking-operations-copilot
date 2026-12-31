@@ -9,6 +9,7 @@ from google.adk.tools.mcp_tool.mcp_toolset import (
 from mcp import StdioServerParameters
 import sys
 from pathlib import Path
+from document_engineering.retrieval.search_regulation_e import search_regulation_e
 
 def classify_banking_intent(question: str) -> dict:
     """
@@ -92,10 +93,14 @@ root_agent = Agent(
         Never present these as live bank records.
 
         Do not skip intent classification for banking queries.
+        For questions about electronic fund transfers or Regulation E, invoke
+        search_regulation_e. Answer only from its passages. End with the sections
+        you used, chosen only from retrieved_sections.
         """,
         tools=[
             classify_banking_intent,
             search_banking_policy,
-            transaction_mcp_toolset
+            transaction_mcp_toolset,
+            search_regulation_e
         ]
 )
